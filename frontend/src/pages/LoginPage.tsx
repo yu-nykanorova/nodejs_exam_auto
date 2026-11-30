@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useAppDispatch } from "../store/hooks/useAppDispatch.tsx";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAppSelector } from "../store/hooks/useAppSelector.tsx";
 import { joiResolver } from "@hookform/resolvers/joi";
 import { loginValidator } from "../validators/login.validator.ts";
@@ -104,19 +104,19 @@ export const LoginPage = () => {
                 </Button>
 
                 <div className="flex justify-between text-sm">
-                    <Button
+                    <Link
                         className="text-blue-600 hover:underline"
-                        onClick={() => navigate("/forgot-password")}
+                        to="/forgot-password"
                     >
                         Forgot password?
-                    </Button>
+                    </Link>
 
-                    <Button
+                    <Link
                         className="text-blue-600 hover:underline"
-                        onClick={() => navigate("/sign-up")}
+                        to="/sign-up"
                     >
                         Sign up
-                    </Button>
+                    </Link>
                 </div>
             </Form>
         </div>

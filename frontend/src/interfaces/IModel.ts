@@ -13,6 +13,11 @@ export interface IModelCreate {
     brandId: string;
 }
 
+export interface IModelCreateRequest {
+    name: string;
+    brandId: string;
+}
+
 export interface IModelRequest {
     _id: string;
     name: string;

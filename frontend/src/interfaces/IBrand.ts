@@ -11,6 +11,10 @@ export interface IBrandCreate {
     name: string;
 }
 
+export interface IBrandCreateRequest {
+    name: string;
+}
+
 export interface IBrandRequest {
     _id: string;
     name: string;

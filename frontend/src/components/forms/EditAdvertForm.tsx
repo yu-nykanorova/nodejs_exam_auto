@@ -280,14 +280,6 @@ export const EditAdvertForm: FC<EditAdvertFormProps> = ({ advert, updateAdvertLo
             {updateAdvertError && (
                 <ErrorComponent message={updateAdvertError}/>
             )}
-
-            <Button
-                onClick={() => navigate(`/advert/${advert._id}`)}
-                className="text-sm text-blue-600 hover:underline cursor-pointer"
-            >
-                Close
-            </Button>
-
             <Button
                 type="submit"
                 disabled={updateAdvertLoading}
@@ -296,6 +288,13 @@ export const EditAdvertForm: FC<EditAdvertFormProps> = ({ advert, updateAdvertLo
                 {updateAdvertLoading
                     ? "Editing advert..."
                     : "Edit advert"}
+            </Button>
+
+            <Button
+                onClick={() => navigate(`/advert/${advert._id}`)}
+                className="text-sm text-blue-600 hover:underline cursor-pointer"
+            >
+                Close
             </Button>
         </Form>
     );

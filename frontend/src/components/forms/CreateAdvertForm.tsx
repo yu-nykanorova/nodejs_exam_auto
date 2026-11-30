@@ -10,7 +10,7 @@ import { FormSelect } from "../ui/FormSelect.tsx";
 import { buildOptionsFromArray, buildOptionsFromObject } from "../../utils/buildSelectOptions.ts";
 import { Currencies } from "../../constants/currencies.ts";
 import { Button } from "../ui/Button.tsx";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import type { IBrand } from "../../interfaces/IBrand.ts";
 import type { IModel } from "../../interfaces/IModel.ts";
 import { type FC, useEffect } from "react";
@@ -27,7 +27,6 @@ type CreateAdvertFormProps = {
 }
 
 export const CreateAdvertForm: FC<CreateAdvertFormProps> = ({ createAdvertLoading, createAdvertError, brands, brandsError, models, modelsError, onSubmit, onBrandChange }) => {
-    const navigate = useNavigate();
 
     const {
         register,
@@ -119,6 +118,30 @@ export const CreateAdvertForm: FC<CreateAdvertFormProps> = ({ createAdvertLoadin
                         <ErrorComponent message={modelsError}/>
                     )}
                 </div>
+            </div>
+
+            <div className="flex flex-col gap-2 text-sm">
+                <p className="text-gray-600">
+                    Can’t find the brand or model you need?
+                </p>
+
+                <p>
+                    Submit a request to add a{" "}
+                    <Link
+                        to="/request/new-brand"
+                        className="text-blue-600 hover:underline font-medium"
+                    >
+                        new brand
+                    </Link>
+                    {" "}or{" "}
+                    <Link
+                        to="/request/new-model"
+                        className="text-blue-600 hover:underline font-medium"
+                    >
+                        new model
+                    </Link>
+                    .
+                </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -248,12 +271,12 @@ export const CreateAdvertForm: FC<CreateAdvertFormProps> = ({ createAdvertLoadin
                     : "Create advert"}
             </Button>
 
-            <Button
-                onClick={() => navigate("/my-adverts")}
-                className="text-sm text-blue-600 hover:underline cursor-pointer"
+            <Link
+                to="/my-adverts"
+                className="text-sm text-blue-600 text-center hover:underline cursor-pointer"
             >
                 Back to my adverts
-            </Button>
+            </Link>
         </Form>
     );
 };

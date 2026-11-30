@@ -1,8 +1,13 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAppSelector } from "../store/hooks/useAppSelector.tsx";
-import { roles } from "../constants/roles.ts";
+import { type Role } from "../constants/roles.ts";
+import type { FC } from "react";
 
-export const ManagerRoute = () => {
+type RoleRouteProps = {
+    roles: Role[];
+}
+
+export const RoleRoute: FC<RoleRouteProps> = ({ roles } ) => {
     const {
         user,
         isAuthenticated,
@@ -12,11 +17,8 @@ export const ManagerRoute = () => {
         return  <Navigate to="/login" replace />;
     }
 
-    if (
-        user.role !== roles.ADMIN &&
-        user.role !== roles.MANAGER
-    ) {
-        return <Navigate to="/" replace />;
+    if (!roles.includes(user.role)) {
+        return <Navigate to="/forbidden" replace />;
     }
 
     return <Outlet />;

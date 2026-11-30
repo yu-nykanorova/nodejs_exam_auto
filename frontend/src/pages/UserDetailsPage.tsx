@@ -97,7 +97,7 @@ export const UserDetailsPage = () => {
         <div className="mx-auto max-w-4xl">
             <div className="overflow-hidden rounded-lg bg-white shadow-md">
                 <div className="border-b border-gray-200 p-6">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <h1 className="text-2xl font-semibold text-gray-800">
                                 {selectedUser.name} {selectedUser.surname}
@@ -116,6 +116,19 @@ export const UserDetailsPage = () => {
                                     {selectedUser.status}
                                 </span>
                             </div>
+                        </div>
+                        <div className="w-30 h-30 flex overflow-hidden rounded-full bg-gray-200">
+                            {selectedUser.avatar ? (
+                                <img
+                                    src={selectedUser.avatar}
+                                    alt={`${selectedUser.name} avatar`}
+                                    className="object-cover"
+                                />
+                            ) : (
+                                <div className="flex h-full w-full items-center justify-center text-4xl text-gray-400">
+                                    {selectedUser.name.charAt(0).toUpperCase()}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

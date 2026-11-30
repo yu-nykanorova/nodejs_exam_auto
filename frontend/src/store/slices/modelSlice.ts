@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { IModel, IModelRequest } from "../../interfaces/IModel.ts";
+import type { IModel, IModelCreateRequest, IModelRequest } from "../../interfaces/IModel.ts";
 import { modelService } from "../../services/modelsServices.ts";
 import { getError } from "../../utils/getError.ts";
 
@@ -8,6 +8,7 @@ type ModelSliceType = {
     modelRequests: IModelRequest[];
     modelsLoading: boolean;
     modelRequestsLoading: boolean;
+    createModelRequestLoading: boolean;
     error: string | null;
 };
 
@@ -16,6 +17,7 @@ const initialState: ModelSliceType = {
     modelRequests: [],
     modelsLoading: false,
     modelRequestsLoading: false,
+    createModelRequestLoading: false,
     error: null,
 };
 
@@ -50,6 +52,19 @@ const loadModelRequests = createAsyncThunk(
     },
 );
 
+const createModelRequest = createAsyncThunk(
+    "modelSlice/createModelRequest",
+    async (data: IModelCreateRequest, thunkAPI) => {
+        try {
+            const request = await modelService.createModelRequest(data);
+
+            return thunkAPI.fulfillWithValue(request);
+        } catch (error) {
+            return thunkAPI.rejectWithValue(getError(error));
+        }
+    },
+);
+
 export const modelSlice = createSlice({
     name: "modelSlice",
     initialState,
@@ -61,6 +76,7 @@ export const modelSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+            // Load models
             .addCase(
                 loadModels.pending,
                 (state) => {
@@ -83,9 +99,10 @@ export const modelSlice = createSlice({
                 (state, action) => {
                     state.modelsLoading = false;
                     state.error =
-                        action.payload as string;
+                        (action.payload as string) ?? "Error";
                 },
             )
+            // Load model requests
             .addCase(
                 loadModelRequests.pending,
                 (state) => {
@@ -108,9 +125,30 @@ export const modelSlice = createSlice({
                 (state, action) => {
                     state.modelRequestsLoading = false;
                     state.error =
-                        action.payload as string;
+                        (action.payload as string) ?? "Error";
                 },
-            );
+            )
+            // Create model request
+            .addCase(
+                createModelRequest.pending,
+                (state) => {
+                    state.createModelRequestLoading = true;
+                    state.error = null;
+                },
+            )
+            .addCase(
+                createModelRequest.fulfilled,
+                (state) => {
+                    state.createModelRequestLoading = false;
+                },
+            )
+            .addCase(
+                createModelRequest.rejected,
+                (state, action) => {
+                    state.createModelRequestLoading = false;
+                    state.error = (action.payload as string) ?? "Error";
+                }
+            )
     },
 });
 
@@ -118,5 +156,6 @@ export const modelSliceActions = {
     ...modelSlice.actions,
     loadModels,
     loadModelRequests,
+    createModelRequest,
 };
 
