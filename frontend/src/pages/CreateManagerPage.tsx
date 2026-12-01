@@ -50,7 +50,7 @@ export const CreateManagerPage = () => {
                 className="gap-4 rounded-lg border border-gray-200 p-6 shadow-sm"
                 noValidate
             >
-                <h1 className="mb-6 text-2xl font-bold text-gray-800">
+                <h1 className="mb-2 text-lg font-bold text-gray-800 sm:text-2xl sm:mb-6">
                     Create Manager
                 </h1>
 
@@ -135,7 +135,7 @@ export const CreateManagerPage = () => {
 
                 <Button
                     type="submit"
-                    className="mt-2 bg-blue-600 px-4 py-2 font-medium text-white transition hover:bg-blue-700"
+                    className="mt-2 bg-blue-600 px-3 text-white transition hover:bg-blue-700 sm:px-4 sm:py-2"
                     disabled={userLoading}
                 >
                     Create Manager

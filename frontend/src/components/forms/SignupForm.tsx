@@ -221,7 +221,7 @@ export const SignUpForm: FC<SignUpFormProps> = ({ isSeller }) => {
 
                 <Button
                     type="submit"
-                    className="mt-2 bg-blue-600 text-white hover:bg-blue-700"
+                    className="h-8 mt-2 p-1  bg-blue-600 text-white hover:bg-blue-700"
                     disabled={loading}
                 >
                     {loading

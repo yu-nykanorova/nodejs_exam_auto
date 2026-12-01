@@ -86,11 +86,11 @@ export const HomePage = () => {
     return (
         <div className="mx-auto max-w-7xl">
             <div className="px-6 pt-4">
-                <h1 className="text-3xl font-bold">
+                <h1 className="text-2xl font-bold sm:text-3xl">
                     AutoDeal
                 </h1>
 
-                <p className="mt-2 text-yellow-600 font-semibold text-lg">
+                <p className="mt-2 text-sm text-yellow-600 font-semibold sm:text-lg">
                     Find your next car
                 </p>
             </div>

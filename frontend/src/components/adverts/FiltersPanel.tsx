@@ -92,7 +92,7 @@ export const FiltersPanel: FC<FiltersPanelProps> = ({ brands, brandsError, model
             className="mx-6 mt-2 px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm"
             noValidate
         >
-            <h2 className="text-xl font-semibold mb-4">
+            <h2 className=" mb-4 text-lg font-semibold sm:text-xl">
                 Filters
             </h2>
 
@@ -150,7 +150,7 @@ export const FiltersPanel: FC<FiltersPanelProps> = ({ brands, brandsError, model
                         Year
                     </FormInputLabel>
 
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <FormInput
                             type="number"
                             placeholder="From"
@@ -217,7 +217,7 @@ export const FiltersPanel: FC<FiltersPanelProps> = ({ brands, brandsError, model
                     <FormInputLabel>
                         Price
                     </FormInputLabel>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <FormInput
                             type="number"
                             min="0"
@@ -247,7 +247,7 @@ export const FiltersPanel: FC<FiltersPanelProps> = ({ brands, brandsError, model
                 </div>
             </div>
 
-            <h2 className="text-xl font-semibold my-4">
+            <h2 className="my-4 text-lg font-semibold sm:text-xl">
                 Sort by
             </h2>
 
@@ -265,14 +265,14 @@ export const FiltersPanel: FC<FiltersPanelProps> = ({ brands, brandsError, model
             <div className="mt-2 flex flex-wrap justify-end gap-3">
                 <Button
                     type="submit"
-                    className="mt-2 px-3 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                    className="mt-2 px-2 bg-blue-600 text-sm text-white rounded-md hover:bg-blue-700 sm:px-3 sm:py-1 sm:text-base"
                 >
                     Apply filters
                 </Button>
 
                 <Button
                     onClick={handleResetFilters}
-                    className="mt-2 px-3 py-1 border border-gray-300 hover:bg-gray-100"
+                    className="mt-2 px-2 border border-gray-300 text-sm hover:bg-gray-100 sm:px-3 sm:py-1 sm:text-base"
                 >
                     Reset filters
                 </Button>

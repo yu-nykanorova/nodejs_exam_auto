@@ -1,6 +1,6 @@
 import { AuthInfo } from "./AuthInfo.tsx";
 import { Logo } from "./Logo.tsx";
-import { MainMenu } from "./MainMenu.tsx";
+import { MainMenu } from "./menu/MainMenu.tsx";
 
 export const Header = () => {
     return (

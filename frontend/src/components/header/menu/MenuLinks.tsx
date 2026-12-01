@@ -1,23 +1,26 @@
 import { NavLink } from "react-router-dom";
-import { useAppSelector } from "../../store/hooks/useAppSelector.tsx";
+import type { IUser } from "../../../interfaces/IUser.ts";
+import type { FC } from "react";
 
-export const MainMenu = () => {
-    const { user } = useAppSelector(
-        ({ authSlice }) => authSlice,
-    );
+type MenuLinksProps = {
+    user: IUser | null;
+    onClick?: () => void;
+    className?: string;
+}
 
+export const MenuLinks: FC<MenuLinksProps> = ({ user, onClick, className }) => {
     const activeLink = ({ isActive }: { isActive: boolean }) =>
         isActive
             ? "p-1 font-semibold text-blue-600"
             : "p-1 text-gray-700 hover:text-blue-600";
 
     return (
-        <nav>
-            <ul className="flex items-center gap-6 text-sm">
+        <ul className={className}>
                 <li>
                     <NavLink
                         to="/"
                         className={activeLink}
+                        onClick={onClick}
                     >
                         Home
                     </NavLink>
@@ -29,6 +32,7 @@ export const MainMenu = () => {
                             <NavLink
                                 to="/profile"
                                 className={activeLink}
+                                onClick={onClick}
                             >
                                 Profile
                             </NavLink>
@@ -40,6 +44,7 @@ export const MainMenu = () => {
                                     <NavLink
                                         to="/my-adverts"
                                         className={activeLink}
+                                        onClick={onClick}
                                     >
                                         My adverts
                                     </NavLink>
@@ -49,6 +54,7 @@ export const MainMenu = () => {
                                     <NavLink
                                         to="/adverts/create"
                                         className={activeLink}
+                                        onClick={onClick}
                                     >
                                         Create advert
                                     </NavLink>
@@ -62,6 +68,7 @@ export const MainMenu = () => {
                                 <NavLink
                                     to="/manager"
                                     className={activeLink}
+                                    onClick={onClick}
                                 >
                                     Management
                                 </NavLink>
@@ -70,6 +77,5 @@ export const MainMenu = () => {
                     </>
                 )}
             </ul>
-        </nav>
     );
 };

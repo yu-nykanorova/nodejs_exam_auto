@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import type { FC } from "react";
+import { Button } from "../ui/Button.tsx";
 
 type PaginationProps = {
     totalPages: number;
@@ -35,24 +36,23 @@ export const Pagination: FC<PaginationProps> = ({totalPages, prevPage, nextPage}
     }
 
     return (
-        <div className="max-w-100 mx-auto my-8 p-4 flex items-center justify-center gap-6">
-            <button
+        <div className="max-w-100 mx-auto mb-2 p-4 flex items-center justify-center gap-6 sm:my-6">
+            <Button
                 type="button"
-                className="h-10 px-4 bg-blue-600 text-white rounded-md cursor-pointer hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 bg-blue-600 text-white hover:bg-blue-700 sm:py-1"
                 onClick={handleClickPrev}
                 disabled={!prevPage}
             >
                 Prev
-            </button>
+            </Button>
             <div>{currentPage} / {totalPages}</div>
-            <button
-                type="button"
-                className="h-10 px-4 bg-blue-600 text-white rounded-md cursor-pointer hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            <Button
+                className="px-4 bg-blue-600 text-white hover:bg-blue-700 sm:py-1"
                 onClick={handleClickNext}
                 disabled={!nextPage}
             >
                 Next
-            </button>
+            </Button>
         </div>
     );
 };

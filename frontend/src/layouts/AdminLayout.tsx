@@ -5,7 +5,7 @@ export const AdminLayout = () => {
     return (
         <div className="mx-auto max-w-7xl px-6 py-8">
             <div className="mx-auto max-w-3xl">
-                <h1 className="mb-6 text-2xl font-semibold">
+                <h1 className="mb-4 text-xl font-semibold sm:mb-6 sm:text-2xl">
                     Admin dashboard
                 </h1>
 

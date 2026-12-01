@@ -22,14 +22,14 @@ export const AuthInfo = () => {
             <div className="flex items-center gap-3">
                 <Link
                     to="/login"
-                    className="rounded border px-4 py-2 text-sm hover:bg-gray-100"
+                    className="rounded border px-2 py-1 text-sm hover:bg-gray-100 sm:px-4 sm:py-2"
                 >
                     Login
                 </Link>
 
                 <Link
                     to="/sign-up"
-                    className="rounded bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-700"
+                    className="rounded bg-gray-900 px-2 py-1 text-sm text-white hover:bg-gray-700 sm:px-4 sm:py-2"
                 >
                     Sign up
                 </Link>
@@ -68,7 +68,7 @@ export const AuthInfo = () => {
 
             <Button
                 onClick={handleLogout}
-                className="self-center px-4 py-1 text-sm text-gray-500 border border-red-600 rounded-sm hover:text-red-600"
+                className="self-center px-2 text-sm text-gray-500 border border-red-600 rounded-sm hover:text-red-600 sm:px-3 sm:py-1"
             >
                 Logout
             </Button>

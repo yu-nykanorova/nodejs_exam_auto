@@ -97,7 +97,7 @@ export const LoginPage = () => {
 
                 <Button
                     type="submit"
-                    className="bg-blue-600 text-white hover:bg-blue-700"
+                    className="h-8 p-1 bg-blue-600 text-white hover:bg-blue-700"
                     disabled={loading}
                 >
                     {loading ? "Logging in..." : "Login"}

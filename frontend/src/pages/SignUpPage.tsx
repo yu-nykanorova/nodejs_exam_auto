@@ -14,14 +14,14 @@ export const SignUpPage = () => {
                 <div className="flex flex-col gap-3">
                     <Button
                         onClick={() => navigate("/sign-up/buyer")}
-                        className="bg-blue-600 text-white hover:bg-blue-700"
+                        className="h-8 p-1 bg-blue-600 text-white hover:bg-blue-700"
                     >
                         Sign up as Buyer
                     </Button>
 
                     <Button
                         onClick={() => navigate("/sign-up/seller")}
-                        className="border border-blue-600 text-blue-600 hover:bg-blue-50"
+                        className="h-8 p-1 border border-blue-600 text-blue-600 hover:bg-blue-50"
                     >
                         Sign up as Seller
                     </Button>

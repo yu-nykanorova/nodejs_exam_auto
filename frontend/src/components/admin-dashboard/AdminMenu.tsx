@@ -9,7 +9,7 @@ export const AdminMenu = () => {
         }`;
 
     return (
-        <nav className="mb-8">
+        <nav className="mb-2 sm:mb-8">
             <ul className="flex flex-col gap-1">
                 <li>
                     <NavLink
