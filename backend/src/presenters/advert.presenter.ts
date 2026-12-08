@@ -21,7 +21,7 @@ class AdvertPresenter {
             ownerContacts: advert.ownerContacts,
             exchangeRate: advert.exchangeRate,
             photo: advert.photo
-                ? `${config.AWS_S3_ENDPOINT}/${advert.photo}`
+                ? `${config.CLOUDINARY_ENDPOINT}/${advert.photo}`
                 : undefined,
             status: advert.status,
             attemptModerate: advert.attemptModerate,

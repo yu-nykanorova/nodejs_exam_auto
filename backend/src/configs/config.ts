@@ -19,11 +19,10 @@ interface IConfig {
     PRIVATBANK_API_URL: string;
     ADMIN_EMAIL: string;
     ADMIN_PASSWORD: string;
-    AWS_ACCESS_KEY: string;
-    AWS_SECRET_KEY: string;
-    AWS_S3_BUCKET_NAME: string;
-    AWS_S3_REGION: string;
-    AWS_S3_ENDPOINT: string;
+    CLOUDINARY_CLOUD_NAME: string;
+    CLOUDINARY_API_KEY: string;
+    CLOUDINARY_API_SECRET: string;
+    CLOUDINARY_ENDPOINT: string;
 }
 
 export function checkEnv(value: string | undefined, name: string): string {
@@ -78,12 +77,20 @@ export const config: IConfig = {
     ADMIN_EMAIL: checkEnv(process.env.ADMIN_EMAIL, "ADMIN_EMAIL"),
     ADMIN_PASSWORD: checkEnv(process.env.ADMIN_PASSWORD, "ADMIN_PASSWORD"),
 
-    AWS_ACCESS_KEY: checkEnv(process.env.AWS_ACCESS_KEY, "AWS_ACCESS_KEY"),
-    AWS_SECRET_KEY: checkEnv(process.env.AWS_SECRET_KEY, "AWS_SECRET_KEY"),
-    AWS_S3_BUCKET_NAME: checkEnv(
-        process.env.AWS_S3_BUCKET_NAME,
-        "AWS_S3_BUCKET_NAME",
+    CLOUDINARY_CLOUD_NAME: checkEnv(
+        process.env.CLOUDINARY_CLOUD_NAME,
+        "CLOUDINARY_CLOUD_NAME",
     ),
-    AWS_S3_REGION: checkEnv(process.env.AWS_S3_REGION, "AWS_S3_REGION"),
-    AWS_S3_ENDPOINT: checkEnv(process.env.AWS_S3_ENDPOINT, "AWS_S3_ENDPOINT"),
+    CLOUDINARY_API_KEY: checkEnv(
+        process.env.CLOUDINARY_API_KEY,
+        "CLOUDINARY_API_KEY",
+    ),
+    CLOUDINARY_API_SECRET: checkEnv(
+        process.env.CLOUDINARY_API_SECRET,
+        "CLOUDINARY_API_SECRET",
+    ),
+    CLOUDINARY_ENDPOINT: checkEnv(
+        process.env.CLOUDINARY_ENDPOINT,
+        "CLOUDINARY_ENDPOINT",
+    ),
 };

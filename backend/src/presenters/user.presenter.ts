@@ -11,7 +11,7 @@ class UserPresenter {
             age: user.age,
             phone: user.phone,
             avatar: user.avatar
-                ? `${config.AWS_S3_ENDPOINT}/${user.avatar}`
+                ? `${config.CLOUDINARY_ENDPOINT}/${user.avatar}`
                 : undefined,
             role: user.role,
             accountType: user.accountType,

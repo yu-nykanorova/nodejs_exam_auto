@@ -1,26 +1,20 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 
-import {
-    DeleteObjectCommand,
-    PutObjectCommand,
-    S3Client,
-} from "@aws-sdk/client-s3";
+import { UploadApiResponse, v2 as cloudinary } from "cloudinary";
 import { UploadedFile } from "express-fileupload";
 
 import { config } from "../configs/config";
 import { FileItemsTypeEnum } from "../enums/file-items-type.enum";
 
-class AwsImagesStorageService {
-    constructor(
-        private readonly client = new S3Client({
-            region: config.AWS_S3_REGION,
-            credentials: {
-                accessKeyId: config.AWS_ACCESS_KEY,
-                secretAccessKey: config.AWS_SECRET_KEY,
-            },
-        }),
-    ) {}
+class CloudinaryImagesStorageService {
+    constructor() {
+        cloudinary.config({
+            cloud_name: config.CLOUDINARY_CLOUD_NAME,
+            api_key: config.CLOUDINARY_API_KEY,
+            api_secret: config.CLOUDINARY_API_SECRET,
+        });
+    }
 
     public async uploadFile(
         file: UploadedFile,
@@ -28,16 +22,31 @@ class AwsImagesStorageService {
         itemId: string,
     ): Promise<string> {
         try {
-            const filePath = this.buildPath(itemType, itemId, file.name);
-            await this.client.send(
-                new PutObjectCommand({
-                    Bucket: config.AWS_S3_BUCKET_NAME,
-                    Key: filePath,
-                    Body: file.data,
-                    ContentType: file.mimetype,
-                }),
+            const folder = `${itemType}/${itemId}`;
+            const fileNameWithoutExt = randomUUID();
+            const ext = path.extname(file.name);
+
+            const result = await new Promise<UploadApiResponse>(
+                (resolve, reject) => {
+                    const uploadStream = cloudinary.uploader.upload_stream(
+                        {
+                            folder,
+                            public_id: fileNameWithoutExt,
+                            resource_type: "image",
+                        },
+                        (error, uploadResult) => {
+                            if (error || !uploadResult) {
+                                return reject(error);
+                            }
+                            resolve(uploadResult);
+                        },
+                    );
+
+                    uploadStream.end(file.data);
+                },
             );
-            return filePath;
+
+            return `${result.public_id}${ext}`;
         } catch (error) {
             console.error("Error upload:", error);
             throw error;
@@ -46,25 +55,17 @@ class AwsImagesStorageService {
 
     public async deleteFile(filePath: string): Promise<void> {
         try {
-            await this.client.send(
-                new DeleteObjectCommand({
-                    Bucket: config.AWS_S3_BUCKET_NAME,
-                    Key: filePath,
-                }),
-            );
+            const parsed = path.parse(filePath);
+            const publicId = parsed.dir
+                ? `${parsed.dir}/${parsed.name}`
+                : parsed.name;
+
+            await cloudinary.uploader.destroy(publicId);
         } catch (error) {
-            console.error("Error upload:", error);
+            console.error("Error delete:", error);
             throw error;
         }
     }
-
-    private buildPath(
-        itemType: FileItemsTypeEnum,
-        itemId: string,
-        fileName: string,
-    ): string {
-        return `${itemType}/${itemId}/${randomUUID()}${path.extname(fileName)}`;
-    }
 }
 
-export const awsImagesStorageService = new AwsImagesStorageService();
+export const awsImagesStorageService = new CloudinaryImagesStorageService();
