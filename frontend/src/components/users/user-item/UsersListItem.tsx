@@ -24,7 +24,7 @@ export const UsersListItem: FC<UserListItemProps> = ({ user }) => {
 
                 <div>
                     <p className="font-semibold text-gray-800">
-                        {user.name} {user.surname}
+                        {user.surname} {user.name}
                     </p>
 
                     <p className="text-xs text-gray-500">

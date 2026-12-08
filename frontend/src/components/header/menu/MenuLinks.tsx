@@ -11,15 +11,15 @@ type MenuLinksProps = {
 export const MenuLinks: FC<MenuLinksProps> = ({ user, onClick, className }) => {
     const activeLink = ({ isActive }: { isActive: boolean }) =>
         isActive
-            ? "p-1 font-semibold text-blue-600"
-            : "p-1 text-gray-700 hover:text-blue-600";
+            ? "font-semibold text-blue-600"
+            : "text-gray-700 hover:text-blue-600";
 
     return (
         <ul className={className}>
-                <li>
+                <li className="w-full">
                     <NavLink
                         to="/"
-                        className={activeLink}
+                        className={`p-1 w-full block ${activeLink}`}
                         onClick={onClick}
                     >
                         Home
@@ -28,10 +28,10 @@ export const MenuLinks: FC<MenuLinksProps> = ({ user, onClick, className }) => {
 
                 {user && (
                     <>
-                        <li>
+                        <li className="w-full">
                             <NavLink
                                 to="/profile"
-                                className={activeLink}
+                                className={`p-1 w-full block ${activeLink}`}
                                 onClick={onClick}
                             >
                                 Profile
@@ -40,20 +40,20 @@ export const MenuLinks: FC<MenuLinksProps> = ({ user, onClick, className }) => {
 
                         {user.role === "seller" && (
                             <>
-                                <li>
+                                <li className="w-full">
                                     <NavLink
                                         to="/my-adverts"
-                                        className={activeLink}
+                                        className={`p-1 w-full block ${activeLink}`}
                                         onClick={onClick}
                                     >
                                         My adverts
                                     </NavLink>
                                 </li>
 
-                                <li>
+                                <li className="w-full">
                                     <NavLink
                                         to="/adverts/create"
-                                        className={activeLink}
+                                        className={`p-1 w-full block ${activeLink}`}
                                         onClick={onClick}
                                     >
                                         Create advert
@@ -64,10 +64,10 @@ export const MenuLinks: FC<MenuLinksProps> = ({ user, onClick, className }) => {
 
                         {(user.role === "admin" ||
                             user.role === "manager") && (
-                            <li>
+                            <li className="w-full">
                                 <NavLink
                                     to="/manager"
-                                    className={activeLink}
+                                    className={`p-1 w-full block ${activeLink}`}
                                     onClick={onClick}
                                 >
                                     Management

@@ -1,6 +1,7 @@
 import type { Role } from "../constants/roles.ts";
 import type { AccountType } from "../constants/accountTypes.ts";
 import type { UserStatus } from "../constants/userStatuses.ts";
+import type { UsersSortOrder } from "../components/users/UsersSort.tsx";
 
 export interface IUser {
     _id: string;
@@ -45,7 +46,7 @@ export interface IUserQuery {
     pageSize?: number;
     page?: number;
     search?: string;
-    order?: string;
+    order?: UsersSortOrder;
 }
 
 export interface IUserResponse

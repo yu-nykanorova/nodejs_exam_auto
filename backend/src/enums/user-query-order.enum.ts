@@ -1,5 +1,5 @@
 export enum UserQueryOrderEnum {
-    NAME = "name",
     SURNAME = "surname",
     AGE = "age",
+    CREATED_AT = "createdAt",
 }

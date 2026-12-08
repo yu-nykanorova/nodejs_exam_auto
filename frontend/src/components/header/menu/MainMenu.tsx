@@ -1,5 +1,5 @@
 import { useAppSelector } from "../../../store/hooks/useAppSelector.tsx";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MenuLinks } from "./MenuLinks.tsx";
 
 export const MainMenu = () => {
@@ -9,6 +9,8 @@ export const MainMenu = () => {
         ({ authSlice }) => authSlice,
     );
 
+    const menuRef = useRef<HTMLElement | null>(null);
+
     const linkClassName = "hidden md:flex items-center gap-6 text-sm";
 
     const burgerLinkClassName = `${isMenuOpen ? "flex" : "hidden"} md:hidden flex-col items-start gap-3 absolute right-0 top-full z-50 min-w-48 p-4 bg-white border border-gray-200 rounded-md shadow-lg text-sm`;
@@ -17,8 +19,25 @@ export const MainMenu = () => {
         setIsMenuOpen(false);
     }
 
+    useEffect(() => {
+        const handleClickOutside = (event: PointerEvent) => {
+            if (
+                menuRef.current &&
+                !menuRef.current.contains(event.target as Node)
+            ) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        document.addEventListener("pointerdown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("pointerdown", handleClickOutside);
+        };
+    }, []);
+
     return (
-        <nav className="relative">
+        <nav ref={menuRef} className="relative">
             <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}

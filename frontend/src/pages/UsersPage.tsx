@@ -7,6 +7,10 @@ import { Loader } from "../components/ui/Loader.tsx";
 import { UsersList } from "../components/users/UsersList.tsx";
 import { Pagination } from "../components/pagination/Pagination.tsx";
 import { useSearchParams } from "react-router-dom";
+import { usersSortOrder } from "../constants/usersSortOrder.ts";
+import { UsersSearch } from "../components/users/UsersSearch.tsx";
+import { UsersSort, type UsersSortOrder } from "../components/users/UsersSort.tsx";
+import { useDebounce } from "../hooks/useDebounce.ts";
 
 export const UsersPage = () => {
     const dispatch = useAppDispatch();
@@ -27,9 +31,13 @@ export const UsersPage = () => {
     const pageSize =
         Number(searchParams.get("pageSize")) || 10;
 
+    const order: UsersSortOrder = (searchParams.get("order") as UsersSortOrder) || `-${usersSortOrder.CREATED_AT}`;
+    const search = searchParams.get("search") || "";
+    const debouncedSearchValue = useDebounce(search, 400);
+
     useEffect(() => {
-        dispatch(userSliceActions.loadUsers({page, pageSize}));
-    }, [dispatch, page, pageSize]);
+        dispatch(userSliceActions.loadUsers({ page, pageSize, order, search: debouncedSearchValue }));
+    }, [dispatch, page, pageSize, order, debouncedSearchValue]);
 
     if (usersListLoading) {
         return <Loader />;
@@ -49,6 +57,11 @@ export const UsersPage = () => {
                 <p className="mt-1 text-sm text-gray-500">
                     Manage registered users
                 </p>
+            </div>
+
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <UsersSearch />
+                <UsersSort />
             </div>
 
             {!users.length ? (
