@@ -8,7 +8,7 @@ type UserListItemProps = {
 
 export const UsersListItem: FC<UserListItemProps> = ({ user }) => {
     return (
-        <li className="grid grid-cols-[2fr_2fr_1fr_1fr_1fr_auto] items-center gap-2 border-b border-gray-100 px-4 py-3 text-sm last:border-b-0 hover:bg-gray-50">
+        <li className="grid grid-cols-[2fr_1fr_2fr_1fr_1fr_1fr_auto] items-center gap-2 border-b border-gray-100 px-4 py-3 text-sm last:border-b-0 hover:bg-gray-50">
             <div className="flex items-center gap-3">
                 {user.avatar ? (
                     <img
@@ -32,6 +32,10 @@ export const UsersListItem: FC<UserListItemProps> = ({ user }) => {
                     </p>
                 </div>
             </div>
+
+            <span className="truncate text-gray-600">
+                {user.age}
+            </span>
 
             <span className="truncate text-gray-600">
                 {user.email}

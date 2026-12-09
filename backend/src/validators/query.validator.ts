@@ -7,7 +7,7 @@ export const queryValidator = (
     return joi.object({
         pageSize: joi.number().min(1).max(100).default(10),
         page: joi.number().min(1).default(1),
-        search: joi.string().trim(),
+        search: joi.string().trim().empty("").min(1).max(30),
         order: joi
             .string()
             .valid(

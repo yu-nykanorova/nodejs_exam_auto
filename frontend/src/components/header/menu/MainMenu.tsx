@@ -11,9 +11,9 @@ export const MainMenu = () => {
 
     const menuRef = useRef<HTMLElement | null>(null);
 
-    const linkClassName = "hidden md:flex items-center gap-6 text-sm";
+    const linkClassName = "hidden md:flex items-center text-sm";
 
-    const burgerLinkClassName = `${isMenuOpen ? "flex" : "hidden"} md:hidden flex-col items-start gap-3 absolute right-0 top-full z-50 min-w-48 p-4 bg-white border border-gray-200 rounded-md shadow-lg text-sm`;
+    const burgerLinkClassName = `${isMenuOpen ? "flex" : "hidden"} md:hidden flex-col items-start gap-3 absolute left-0 top-full z-50 min-w-48 p-4 bg-white border border-gray-200 rounded-md shadow-lg text-sm`;
 
     const handleMenuClose = () => {
         setIsMenuOpen(false);
@@ -37,7 +37,7 @@ export const MainMenu = () => {
     }, []);
 
     return (
-        <nav ref={menuRef} className="relative">
+        <nav ref={menuRef} className="relative flex-1 flex">
             <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}

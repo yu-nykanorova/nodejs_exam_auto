@@ -33,7 +33,7 @@ export const UsersSort = () => {
 
     return (
         <select
-            className="rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none focus:border-blue-500"
+            className="h-8 px-3 text-sm border border-gray-300 rounded-md bg-white outline-none focus:border-blue-500 sm:text-base"
             value={sortOrder}
             onChange={handleSort}
         >

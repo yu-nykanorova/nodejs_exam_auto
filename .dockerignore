@@ -1,11 +1,12 @@
 backend/node_modules
-
 backend/dist
+backend/.env
+backend/.env.docker
 
-.env
+frontend/node_modules
+frontend/dist
+frontend/.env
 
 .git
-
 .gitignore
-
 npm-debug.log

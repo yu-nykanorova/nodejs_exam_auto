@@ -29,6 +29,8 @@ export const UsersSearch = () => {
             value={search}
             onChange={handleSearch}
             className="w-full bg-white text-gray-700"
+            minLength={1}
+            maxLength={30}
         />
     );
 };

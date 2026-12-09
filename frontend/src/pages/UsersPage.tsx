@@ -48,7 +48,7 @@ export const UsersPage = () => {
     }
 
     return (
-        <div className="mx-auto w-full max-w-7xl px-4 py-8">
+        <div className="mx-auto w-full max-w-7xl p-4">
             <div className="mb-6">
                 <h1 className="text-lg font-bold text-gray-800 sm:text-2xl">
                     Users

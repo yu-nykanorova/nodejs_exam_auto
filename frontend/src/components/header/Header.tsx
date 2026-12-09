@@ -5,7 +5,7 @@ import { MainMenu } from "./menu/MainMenu.tsx";
 export const Header = () => {
     return (
         <header className="border-b bg-blue-50">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+            <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-6">
                 <Logo />
 
                 <MainMenu />

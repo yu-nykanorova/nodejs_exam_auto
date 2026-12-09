@@ -169,12 +169,12 @@ export const AdvertDetailsPage = () => {
         <div className="mx-auto max-w-6xl p-4">
             <div className="overflow-hidden rounded-lg bg-white shadow-md">
 
-                <div className="flex min-h-80 items-center justify-center bg-gray-100 relative">
+                <div className="flex min-h-60 items-center justify-center bg-gray-100 relative">
                     {advert.photo ? (
                         <img
                             src={advert.photo}
                             alt={advert.title}
-                            className="max-h-125 w-full object-cover"
+                            className="max-h-100 w-full object-cover"
                         />
                     ) : (
                         <p className="text-gray-500 text-lg">
