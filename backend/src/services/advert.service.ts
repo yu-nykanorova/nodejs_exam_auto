@@ -21,7 +21,7 @@ import { advertStatisticsRepository } from "../repositories/advert-statistics.re
 import { modelRepository } from "../repositories/model.repository";
 import { userRepository } from "../repositories/user.repository";
 import { advertStatisticsService } from "./advert-statistics.service";
-import { awsImagesStorageService } from "./aws-images-storage.service";
+import { imagesStorageService } from "./images-storage.service";
 import { currencyService } from "./currency.service";
 import { moderationService } from "./moderation.service";
 
@@ -170,7 +170,7 @@ class AdvertService {
 
         this.checkIsOwner(advert, payload);
 
-        const photo = await awsImagesStorageService.uploadFile(
+        const photo = await imagesStorageService.uploadFile(
             file,
             FileItemsTypeEnum.ADVERTS,
             advert._id,
@@ -180,7 +180,7 @@ class AdvertService {
             photo,
         });
         if (advert.photo) {
-            await awsImagesStorageService.deleteFile(advert.photo);
+            await imagesStorageService.deleteFile(advert.photo);
         }
 
         if (!updatedAdvert) {
@@ -216,7 +216,7 @@ class AdvertService {
             throw new ApiError("Photo not found", StatusCodesEnum.NOT_FOUND);
         }
 
-        await awsImagesStorageService.deleteFile(advert.photo);
+        await imagesStorageService.deleteFile(advert.photo);
 
         await advertRepository.deleteField(advert._id, "photo");
     }

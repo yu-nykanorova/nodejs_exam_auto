@@ -24,8 +24,8 @@ import { advertRepository } from "../repositories/advert.repository";
 import { oldHashesRepository } from "../repositories/old-hashes.repository";
 import { tokenRepository } from "../repositories/token.repository";
 import { userRepository } from "../repositories/user.repository";
-import { awsImagesStorageService } from "./aws-images-storage.service";
 import { emailService } from "./email.service";
+import { imagesStorageService } from "./images-storage.service";
 import { tokenService } from "./token.service";
 
 class UserService {
@@ -130,7 +130,7 @@ class UserService {
             throw new ApiError("User not found", StatusCodesEnum.NOT_FOUND);
         }
 
-        const avatar = await awsImagesStorageService.uploadFile(
+        const avatar = await imagesStorageService.uploadFile(
             file,
             FileItemsTypeEnum.USERS,
             user._id,
@@ -140,7 +140,7 @@ class UserService {
             avatar,
         });
         if (user.avatar) {
-            await awsImagesStorageService.deleteFile(user.avatar);
+            await imagesStorageService.deleteFile(user.avatar);
         }
 
         if (!updatedUser) {
@@ -161,7 +161,7 @@ class UserService {
             throw new ApiError("Avatar not found", StatusCodesEnum.NOT_FOUND);
         }
 
-        await awsImagesStorageService.deleteFile(user.avatar);
+        await imagesStorageService.deleteFile(user.avatar);
 
         await userRepository.deleteField(user._id, "avatar");
     }

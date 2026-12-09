@@ -31,7 +31,7 @@ export const UsersPage = () => {
     const pageSize =
         Number(searchParams.get("pageSize")) || 10;
 
-    const order: UsersSortOrder = (searchParams.get("order") as UsersSortOrder) || `-${usersSortOrder.CREATED_AT}`;
+    const order: UsersSortOrder = searchParams.get("order") || `-${usersSortOrder.CREATED_AT}`;
     const search = searchParams.get("search") || "";
     const debouncedSearchValue = useDebounce(search, 400);
 

@@ -22,9 +22,8 @@ class CloudinaryImagesStorageService {
         itemId: string,
     ): Promise<string> {
         try {
-            const folder = `${itemType}/${itemId}`;
+            const folder = `auto_deal/${itemType}/${itemId}`;
             const fileNameWithoutExt = randomUUID();
-            const ext = path.extname(file.name);
 
             const result = await new Promise<UploadApiResponse>(
                 (resolve, reject) => {
@@ -46,7 +45,7 @@ class CloudinaryImagesStorageService {
                 },
             );
 
-            return `${result.public_id}${ext}`;
+            return `${result.public_id}.${result.format}`;
         } catch (error) {
             console.error("Error upload:", error);
             throw error;
@@ -68,4 +67,4 @@ class CloudinaryImagesStorageService {
     }
 }
 
-export const awsImagesStorageService = new CloudinaryImagesStorageService();
+export const imagesStorageService = new CloudinaryImagesStorageService();
