@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 interface IConfig {
-    PORT: number;
+    PORT: string;
     MONGO_URI: string;
     FRONT_URL: string;
     JWT_ACCESS_SECRET: string;
@@ -33,7 +33,7 @@ export function checkEnv(value: string | undefined, name: string): string {
 }
 
 export const config: IConfig = {
-    PORT: Number(checkEnv(process.env.PORT, "PORT")),
+    PORT: process.env.PORT || "3000",
     MONGO_URI: checkEnv(process.env.MONGO_URI, "MONGO_URI"),
     FRONT_URL: checkEnv(process.env.FRONT_URL, "FRONT_URL"),
     JWT_ACCESS_SECRET: checkEnv(
