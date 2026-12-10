@@ -580,7 +580,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"admin@test.com\",\r\n    \"password\": \"Superadmin@1\"\r\n}",
+              "raw": "{\r\n    \"email\": \"manager1@test.com\",\r\n    \"password\": \"AAAaaa111@\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -749,14 +749,10 @@
             {
               "listen": "test",
               "script": {
-                "exec": [
-                  "if (pm.response.code === 200) {\r",
-                  "    pm.environment.set(\"actionToken\", \"\");\r",
-                  "}"
-                ],
                 "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "exec": [
+                  "if (pm.response.code === 200) {\r\n    pm.environment.set(\"actionToken\", \"\");\r\n}"
+                ]
               }
             }
           ],
@@ -945,6 +941,28 @@
               "path": [
                 "adverts",
                 "{{advertId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "save advert view",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/adverts/{{advertId}}/view",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adverts",
+                "{{advertId}}",
+                "view"
               ]
             }
           },

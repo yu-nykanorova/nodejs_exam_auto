@@ -1,71 +1,138 @@
-# AutoDeal - backend (nodejs/express exam AutoRia Clone)
+# AutoDeal – Full-Stack Car Marketplace
 
-A learning backend project developed as a backend control task.
+A full-stack car marketplace application, allowing users to browse, search, filter, and manage car advertisements.
 
-The project implements user roles and permissions, car advertisements, brands and models, currency conversion, automatic profanity checking, advertisement statistics, premium accounts, authentication, email notifications, and some other platform functionality.
+The application provides user authentication, role-based access control, car advertisements management, brands and models management, advertisement moderation, currency conversion, premium seller accounts, statistics, and email notifications.
 
-The project is built with Node.js and Express.js and uses MongoDB Atlas as a cloud database. The application is containerized with Docker and can be tested completely through Postman.
+The project is built with React, TypeScript, Node.js, and Express.js. It uses MongoDB Atlas as a cloud database. The frontend and backend are developed as separate applications and can be run locally using Docker Compose or independently.
+
+## Live Demo
+***Please Note***: The backend is hosted on Render's free service and the first request may take longer than usual. Please allow some time for the backend to start before retrying.
+- **Frontend:** https://auto-deal-gray.vercel.app/
+- **Backend API:** https://auto-deal-backend-ygj5.onrender.com
 
 ## Features
 
-### Authentication, authorization
-Users registration, login, logout, access and refresh tokens authentication, forgot password flow, changing password, role-based + permission-based authorization, user status management.
-### User roles
-BUYER, SELLER, ADMIN, MANAGER
-### Account types
-BASIC and PREMIUM seller account types
-### Advertisements
-- Creating, editing, deleting advertisements.
-- Selecting car brand and model.
-- Specifying prices in USD, EUR, UAH, using PrivatBank API for currencies exchange rates.
-- Recalculating of all advertisements prices once a day.
-- Uploading, deleting advertisement photo using AWS S3 service.
-- For PREMIUM sellers - getting their own advertisement's statistics (views count, average prices).
-- Profanity moderation - automatically check advertisement for profanity during creating/updating.
-### Brands and models
-Brands and models are stored separately. There are endpoints for retrieving available brands and models. If the required brand or model does not exist, a seller can submit a request to the administration. Brand and model requests can then be reviewed and processed by an authorized Manager/AdminLayout.
-### Email notifications
-The application uses Nodemailer for email notifications, including moderation-related notifications and password recovery functionality.
-### Scheduled tasks (cron library)
-- Updating advertisement prices according to current exchange rates.
-- Removing expired/deleted data where applicable.
-- Cleaning old hashes.
+### 1. Authentication, authorization
+- Users registration, login, and logout.
+- JWT-based authentication using access and refresh tokens.
+- Automatic access token refresh.
+- Forgot password and password reset functionality.
+- Protected routes and role-based access control.
+- User account status management.
+
+### 2. User roles
+BUYER – browse car advertisements.  
+SELLER – create and manage own advertisements.  
+MANAGER – manage users, advertisements, and moderation requests.    
+ADMIN – create managers, manage users, advertisements, and moderation requests.
+
+### 3. User profile
+- View and update profile information.
+- Upload and delete profile avatar.
+- Manage personal account information.
+- View own advertisements (for sellers).
+- Upgrade account type (for sellers).
+
+### 4. Advertisements
+- Browse all available car advertisements.
+- View detailed advertisement information.
+- Create, edit, and delete advertisements.
+- Select car brand and model.
+- Specify car details, location, description, and price.
+- Support for USD, EUR, and UAH currencies.
+- Automatic currency conversion using PrivatBank exchange rates.
+- Upload and delete advertisement photos using Cloudinary.
+- Filter advertisements by brand, model, year, price, currency, and location.
+- Sorting advertisements by title, year, price and creation date.
+- Advertisement status management (ADMIN/MANAGER).
+
+### 5. Brands and models
+- Retrieve available car brands and models.
+- Filter models by selected brand.
+- Submit requests to add missing brands or models.
+- Review and manage brand and model requests (ADMIN/MANAGER).
+- Create new brands and models.
+
+### 6. Advertisement Moderation
+- Automatic profanity checking during advertisement creation and editing.
+- Tracking failed moderation attempts.
+- Automatic advertisement blocking after exceeding the allowed number of failed attempts.
+- Email notifications to managers about moderation issues.
+
+### 7. Premium Seller Accounts and Statistics
+- BASIC and PREMIUM seller account types.
+- Access to advertisement statistics for PREMIUM sellers.
+
+### 8. Email Notifications and Scheduled Tasks (cron library)
+- Email notifications using Nodemailer.
+- Password recovery emails.
+- Moderation-related notifications.
+- Scheduled tasks for updating advertisement prices using current exchange rates.
+- Cleanup of expired data and old authentication hashes.
 
 ## Technologies
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Redux Toolkit
+- React Redux
+- React Router
+- Axios
+- React Hook Form
+- Joi
+- Tailwind CSS
+
+### Backend
+
 - Node.js
 - Express.js
 - TypeScript
-- MongoDB
 - MongoDB Atlas
 - Mongoose
-- JWT
+- JSON Web Token (JWT)
 - bcrypt
 - Joi
 - Nodemailer
 - Cron
-- Docker, Docker Compose
-- AWS SDK
-- Postman
+- Cloudinary
 
-## Project structure
-The backend source code is located in the backend directory.    
-The application structure includes separate controllers, services, repositories, validators, middleware, models and routers to make the system easier to extend and modify.
+### Deployment and Tools
+
+- Docker
+- Docker Compose
+- Nginx
+- Render
+- Vercel
+- Postman
 
 ## Getting started
 
-1) Clone the repository
+There are two ways to run the project locally:  
+Using Docker Compose.   
+Running the frontend and backend independently.
+
+The project uses MongoDB Atlas as a cloud database, so a local MongoDB installation is not required.
+
+### 1) Clone the repository
 ```bash
 git clone git@github.com:yu-nykanorova/nodejs_exam_auto.git
 cd nodejs_exam_auto
 ```
-2) Create the .env file  
- 
-The repository contains .env.example.  
-Create your local .env file in the root directory of the project.  
-Copy the variables from .env.example and fill them with the values provided at the link given below.  
-https://drive.google.com/file/d/1Kng1txzarE7I0FMD-Xh0yckGz55a8eNz/view?usp=sharing
+Or download the ZIP archive from the [repository](https://github.com/yu-nykanorova/nodejs_exam_auto)
 
-3) Run with Docker
+### 2) Configure Environment Variables
+Create the required environment files using the provided .env.example files.    
+- backend/.env – backend environment variables.   
+- frontend/.env – frontend environment variables.
+
+For Docker Compose, use the environment configuration specified in the Docker Compose setup.    
+Copy the variables from the corresponding example files and provide the required values.    
+**Data for the environment variables can be downloaded [HERE](https://drive.google.com/file/d/19hLoZEA1L54QeFhMKnQ_dCndZh8oj6Or/view?usp=sharing)**
+
+### 3) Run with Docker Compose
 
 Run your Docker Desktop.  
 From the project root directory execute:
@@ -73,112 +140,88 @@ From the project root directory execute:
 docker compose up --build
 ```
 Docker will:
-- build the Node.js application image;
-- install backend dependencies;
-- start the backend container;
-- pass environment variables from .env to the container;
-- connect the application to cloud MongoDB Atlas;
-- start the Express server on port 3000.
+- Build the frontend and backend images.
+- Install application dependencies.
+- Build the React frontend.
+- Start the backend Express server.
+- Configure the containers and their communication.
+- Connect the backend to MongoDB Atlas.
 
-Expected output:
+Once the containers are running, open the application:
 
-Connecting to DB...  
-Database available!!!  
-Server listening on port 3000
+Frontend: http://localhost:5555
 
-The API will then be available at:
+Backend API: http://localhost:3000
 
-http://localhost:3000
-
-To stop the application:
+To stop the containers:
 ```bash
 docker compose down
 ```
 
-4) Run without Docker  
+### 4) Run without Docker
 
-For development/testing without Docker:
+To run the frontend and backend independently, open two terminals from the project root directory.
+
+**Backend**
+
 ```bash
 cd backend
 npm install
 npm run start
 ```
+The API will be available at: http://localhost:3000
 
-5) Administrator account  
+**Frontend**
 
-For the provided test database, the administrator account has already been created.  
-Use the following credentials for Postman testing:  
-email: admin@test.com  
-password: Superadmin@1  
+Open a separate terminal:
 
-The project also contains an administrator seed script. If needed, it can be executed from the backend directory:
 ```bash
-npm run seed:admin
+cd frontend
+npm install
+npm run dev
 ```
+Vite will display the local development URL, usually: http://localhost:5173
 
-6) Postman
+## Test Accounts
 
-The repository contains the Postman collection and environment required to test the API (folder "postman" in the project root directory).  
-Import both files into your Postman.  
-Select the imported environment before sending requests.
+The provided test database contains predefined accounts with different roles and permissions, including ADMIN, MANAGER, and SELLER accounts.    
+Use the following credentials to test the application's functionality:
 
-## Recommended testing flow
-The test database already contains buyers, sellers with BASIC and PREMIUM accounts, managers and admin, a few car brands and models, advertisements of different status.
+ADMIN
+- Email: admin@test.com
+- Password: Superadmin@1
 
-ADMIN  
-email: admin@test.com  
-password: Superadmin@1
+MANAGER
+- Email: manager1@test.com
+- Password: AAAaaa111@
 
-MANAGER  
-email: manager1@test.com  
-password: AAAaaa111@
+SELLER (PREMIUM)
+- Email: kodenko@test.com
+- Password: BBBbbb222@
 
-SELLER PREMIUM  
-email: kodenko@test.com  
-password: BBBbbb222@
+SELLER (BASIC)
+- Email: olimp@test.com
+- Password: AAAaaa111@
 
-SELLER BASIC  
-email: tank@test.com  
-password: CCCccc333@
+## Postman
+The repository includes a Postman collection and environment for testing the backend API (folder postman in the project root).
 
-1. Authentication
+Import both files into Postman and select the imported environment before sending requests.
 
-- Sign-up seller
-- Login
-- Change password
-- Refresh token
-- Logout
-- Forgot password
+Recommended testing flow:
+1. **Authentication** – registration, login, refresh token, logout, password recovery.
+2. **Users** – retrieve and update profiles, manage users and account statuses.
+3. **Brands and Models** – retrieve available brands and models, submit and process requests.
+4. **Advertisements** – create, retrieve, filter, update, and delete advertisements.
+5. **Moderation** – test automatic profanity detection and advertisement blocking.
+6. **Statistics** – retrieve advertisement statistics for PREMIUM sellers.
+7. **Administration** – manage users, advertisements, and brand/model requests.
 
-2. Brands and models
-- Get all brands
-- Get models
-- Create brand request
-- Create model request
-- Get brand/model request (for ADMIN/MANAGER)
-- Update brand/model request (for ADMIN/MANAGER)
-- Create brand/model (for ADMIN/MANAGER)
+## Deployment
 
-3. Users
-- Get profile
-- Update profile
-- Upload avatar
-- Delete avatar
-- Get users
-- Change user status (for ADMIN/MANAGER)
-- Get own adverts (for SELLERS)
-- Create manager (for ADMIN)
+The application consists of separately deployed services:
 
-4. Advertisements
-- Create advert
-- Get adverts
-- Get advert by ID
-- Get advert statistics (for SELLER PREMIUM)
-- Update advert
-- Upload photo
-- Delete photo
-- Delete advert
-- Change advert status (for ADMIN/MANAGER)
-
-To test the advertisement moderation flow create an advertisement containing profanity and verify that the automatic moderation detects it. Then update this advertisement and verify the allowed number of editing attempts. After the maximum number of failed moderation attempts, the advertisement becomes BLOCKED and all managers receives emails.
-
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+- **File Storage:** Cloudinary

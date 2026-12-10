@@ -81,7 +81,7 @@ export const ForgotPasswordPage = () => {
 
                     <Button
                         type="submit"
-                        className="mt-2 px-4 py-2 bg-blue-600 text-white font-medium transition hover:bg-blue-700"
+                        className="mt-2 px-2 bg-blue-600 text-white font-medium transition hover:bg-blue-700 sm:px-3 sm:py-1"
                         disabled={isSubmitting}
                     >
                         {isSubmitting ? "Sending..." : "Send reset link"}

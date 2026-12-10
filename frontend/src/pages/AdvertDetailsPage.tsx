@@ -195,8 +195,8 @@ export const AdvertDetailsPage = () => {
                             <div className="absolute bottom-4 right-4 flex gap-2">
                                 <Button
                                     onClick={() => photoInputRef.current?.click()}
-                                    disabled={isPhotoLoading}
-                                    className="bg-blue-600 px-3 text-white shadow-md hover:bg-blue-700"
+                                    disabled={isPhotoLoading || advert.status !== advertStatuses.ACTIVE }
+                                    className="bg-blue-600 px-2 text-white shadow-md enabled:hover:bg-blue-700 sm:px-3 sm:py-1"
                                 >
                                     {isPhotoLoading
                                         ? "Uploading..."
@@ -210,7 +210,7 @@ export const AdvertDetailsPage = () => {
                                     <Button
                                         onClick={() => setIsDeletePhotoModalOpen(true)}
                                         disabled={isPhotoLoading}
-                                        className="px-3 py-1 border border-black text-black bg-white hover:bg-black hover:text-white"
+                                        className="px-2 border border-black text-black bg-white enabled:hover:bg-black enabled:hover:text-white sm:px-3 sm:py-1"
                                     >
                                         Delete photo
                                     </Button>
@@ -429,13 +429,15 @@ export const AdvertDetailsPage = () => {
                             <div className="mb-4 flex justify-end gap-2">
                                 <Button
                                     onClick={() => navigate(`edit`)}
-                                    className="px-3 py-1 bg-blue-600 text-white hover:bg-blue-700"
+                                    disabled={advert.status !== advertStatuses.ACTIVE}
+                                    className="px-2 bg-blue-600 text-white enabled:hover:bg-blue-700 sm:px-3 sm:py-1"
                                 >
                                     Edit
                                 </Button>
                                 <Button
                                     onClick={() => setIsDeleteModalOpen(true)}
-                                    className="px-3 py-1 border border-black text-black hover:bg-black hover:text-white"
+                                    disabled={advert.status !== advertStatuses.ACTIVE}
+                                    className="px-2 border border-black text-black enabled:hover:bg-black enabled:hover:text-white sm:px-3 sm:py-1"
                                 >
                                     Delete
                                 </Button>
