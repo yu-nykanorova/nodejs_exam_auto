@@ -1,12 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 
-import { ActionTokenTypeEnum } from "../enums/action-token-type.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { TokenTypeEnum } from "../enums/token-type.enum";
-import { ApiError } from "../errors/api.errors";
-import { IRefresh } from "../interfaces/token.interface";
-import { actionTokenRepository } from "../repositories/action-token.repository";
-import { tokenService } from "../services/token.service";
+import { ActionTokenTypeEnum } from "../enums/action-token-type.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { TokenTypeEnum } from "../enums/token-type.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { IRefresh } from "../interfaces/token.interface.js";
+import { actionTokenRepository } from "../repositories/action-token.repository.js";
+import { tokenService } from "../services/token.service.js";
 
 class AuthMiddleware {
     public async checkAccessToken(

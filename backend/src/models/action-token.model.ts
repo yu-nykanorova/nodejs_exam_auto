@@ -1,8 +1,8 @@
 import { model, Schema } from "mongoose";
 
-import { ActionTokenTypeEnum } from "../enums/action-token-type.enum";
-import { IActionToken } from "../interfaces/action-token.interface";
-import { User } from "./user.model";
+import { ActionTokenTypeEnum } from "../enums/action-token-type.enum.js";
+import { IActionToken } from "../interfaces/action-token.interface.js";
+import { User } from "./user.model.js";
 
 const actionTokenSchema = new Schema(
     {

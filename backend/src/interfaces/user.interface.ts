@@ -1,6 +1,6 @@
-import { AccountTypeEnum } from "../enums/account-type.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { UserStatusEnum } from "../enums/user-status.enum";
+import { AccountTypeEnum } from "../enums/account-type.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { UserStatusEnum } from "../enums/user-status.enum.js";
 
 export interface IUser {
     _id: string;

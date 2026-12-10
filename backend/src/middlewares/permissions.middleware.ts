@@ -1,10 +1,10 @@
 import { NextFunction, Request, Response } from "express";
 
-import { PermissionsEnum } from "../enums/permissions.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { ApiError } from "../errors/api.errors";
-import { ITokenPayload } from "../interfaces/token.interface";
-import { rolePermissions } from "../permissions/role-permissions";
+import { PermissionsEnum } from "../enums/permissions.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
+import { rolePermissions } from "../permissions/role-permissions.js";
 
 class PermissionsMiddleware {
     public checkPermission(permission: PermissionsEnum) {

@@ -1,5 +1,5 @@
-import { PermissionsEnum } from "../enums/permissions.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
+import { PermissionsEnum } from "../enums/permissions.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
 
 export const rolePermissions: Record<UserRoleEnum, PermissionsEnum[]> = {
     [UserRoleEnum.ADMIN]: [

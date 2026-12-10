@@ -1,4 +1,4 @@
-import { UserRoleEnum } from "../enums/user-role.enum";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
 
 export interface IToken {
     _id: string;

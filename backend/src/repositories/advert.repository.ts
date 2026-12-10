@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
 
-import { AdvertQueryOrderEnum } from "../enums/advert-query-order.enum";
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
+import { AdvertQueryOrderEnum } from "../enums/advert-query-order.enum.js";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
 import {
     IAdvert,
     IAdvertCalculatedPrices,
@@ -9,9 +9,9 @@ import {
     IAdvertQuery,
     IAdvertResult,
     IAdvertUpdateDatabase,
-} from "../interfaces/advert.interface";
-import { IAggregatedResponse } from "../interfaces/aggregated-response.interface";
-import { Advert } from "../models/advert.model";
+} from "../interfaces/advert.interface.js";
+import { IAggregatedResponse } from "../interfaces/aggregated-response.interface.js";
+import { Advert } from "../models/advert.model.js";
 
 class AdvertRepository {
     public async getAllAdverts(

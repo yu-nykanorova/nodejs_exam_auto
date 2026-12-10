@@ -1,11 +1,11 @@
 import { Router } from "express";
 
-import { modelController } from "../controllers/model.controller";
-import { PermissionsEnum } from "../enums/permissions.enum";
-import { authMiddleware } from "../middlewares/auth.middleware";
-import { commonMiddleware } from "../middlewares/common.middleware";
-import { permissionsMiddleware } from "../middlewares/permissions.middleware";
-import { ModelValidator } from "../validators/model.validator";
+import { modelController } from "../controllers/model.controller.js";
+import { PermissionsEnum } from "../enums/permissions.enum.js";
+import { authMiddleware } from "../middlewares/auth.middleware.js";
+import { commonMiddleware } from "../middlewares/common.middleware.js";
+import { permissionsMiddleware } from "../middlewares/permissions.middleware.js";
+import { ModelValidator } from "../validators/model.validator.js";
 
 const router = Router();
 

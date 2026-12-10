@@ -1,9 +1,10 @@
 import { NextFunction, Request, Response } from "express";
 
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { IAuth } from "../interfaces/auth.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
+import { ActionTokenTypeEnum } from "../enums/action-token-type.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { IAuth } from "../interfaces/auth.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
 import {
     IChangePassword,
     IResetPassword,
@@ -11,10 +12,9 @@ import {
     ISetPassword,
     IUserCreateBuyerDTO,
     IUserCreateSellerDTO,
-} from "../interfaces/user.interface";
-import { userPresenter } from "../presenters/user.presenter";
-import { authService } from "../services/auth.service";
-import { ActionTokenTypeEnum } from "../enums/action-token-type.enum";
+} from "../interfaces/user.interface.js";
+import { userPresenter } from "../presenters/user.presenter.js";
+import { authService } from "../services/auth.service.js";
 
 class AuthController {
     public signUpSeller = async (
@@ -100,7 +100,8 @@ class AuthController {
         try {
             const payload = res.locals.tokenPayload as ITokenPayload;
             const dto = req.body as IResetPassword;
-            const actionToken = res.locals.actionToken as ActionTokenTypeEnum.FORGOT_PASSWORD;
+            const actionToken = res.locals
+                .actionToken as ActionTokenTypeEnum.FORGOT_PASSWORD;
 
             const updatedUser = await authService.forgotPasswordChange(
                 dto,
@@ -135,7 +136,8 @@ class AuthController {
         try {
             const payload = res.locals.tokenPayload as ITokenPayload;
             const dto = req.body as ISetPassword;
-            const actionToken = res.locals.actionToken as ActionTokenTypeEnum.CREATE_PASSWORD;
+            const actionToken = res.locals
+                .actionToken as ActionTokenTypeEnum.CREATE_PASSWORD;
 
             await authService.setPassword(dto, payload, actionToken);
 

@@ -1,4 +1,4 @@
-import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum";
+import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum.js";
 
 export interface IBrand {
     _id: string;

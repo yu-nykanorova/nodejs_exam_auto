@@ -1,5 +1,8 @@
-import { config } from "../configs/config";
-import { IAdvertPublic, IAdvertResult } from "../interfaces/advert.interface";
+import { config } from "../configs/config.js";
+import {
+    IAdvertPublic,
+    IAdvertResult,
+} from "../interfaces/advert.interface.js";
 
 class AdvertPresenter {
     public toPublicResDto(advert: IAdvertResult): IAdvertPublic {

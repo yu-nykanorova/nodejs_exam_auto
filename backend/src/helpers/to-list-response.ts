@@ -1,4 +1,4 @@
-import { IPaginatedResponse } from "../interfaces/paginated-response.interface";
+import { IPaginatedResponse } from "../interfaces/paginated-response.interface.js";
 
 class ToListResponse {
     public toListResDto<T, R>(

@@ -1,7 +1,7 @@
 import { model, Schema } from "mongoose";
 
-import { IAdvertView } from "../interfaces/advert-view.interface";
-import { Advert } from "./advert.model";
+import { IAdvertView } from "../interfaces/advert-view.interface.js";
+import { Advert } from "./advert.model.js";
 
 const advertViewSchema = new Schema(
     {

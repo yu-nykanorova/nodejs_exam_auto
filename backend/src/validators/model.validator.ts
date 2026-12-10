@@ -1,6 +1,6 @@
 import joi from "joi";
 
-import { ModelRequestStatusEnum } from "../enums/model-request-status.enum";
+import { ModelRequestStatusEnum } from "../enums/model-request-status.enum.js";
 
 export class ModelValidator {
     private static name = joi.string().min(2).max(20).trim();

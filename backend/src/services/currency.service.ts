@@ -1,12 +1,12 @@
-import { config } from "../configs/config";
-import { CurrencyEnum } from "../enums/currency.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { ApiError } from "../errors/api.errors";
-import { IAdvertCalculatedPrices } from "../interfaces/advert.interface";
+import { config } from "../configs/config.js";
+import { CurrencyEnum } from "../enums/currency.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { IAdvertCalculatedPrices } from "../interfaces/advert.interface.js";
 import {
     ICurrencyApiResponse,
     IExchangeRateData,
-} from "../interfaces/currency.interface";
+} from "../interfaces/currency.interface.js";
 
 class CurrencyService {
     public async getExchangeRates(): Promise<IExchangeRateData> {

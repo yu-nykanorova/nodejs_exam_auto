@@ -1,6 +1,6 @@
 import { CronJob } from "cron";
 
-import { advertService } from "../services/advert.service";
+import { advertService } from "../services/advert.service.js";
 
 const handler = async () => {
     try {

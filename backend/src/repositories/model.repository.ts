@@ -1,4 +1,4 @@
-import { ModelRequestStatusEnum } from "../enums/model-request-status.enum";
+import { ModelRequestStatusEnum } from "../enums/model-request-status.enum.js";
 import {
     IModel,
     IModelCreateDTO,
@@ -6,9 +6,9 @@ import {
     IModelRequest,
     IModelRequestWithOwnerData,
     IModelWithBrandName,
-} from "../interfaces/model.interface";
-import { Model } from "../models/model.model";
-import { ModelRequest } from "../models/model-request.model";
+} from "../interfaces/model.interface.js";
+import { Model } from "../models/model.model.js";
+import { ModelRequest } from "../models/model-request.model.js";
 
 class ModelRepository {
     public async getAllModels(): Promise<IModelWithBrandName[]> {

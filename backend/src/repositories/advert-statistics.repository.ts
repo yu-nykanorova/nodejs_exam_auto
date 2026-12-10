@@ -1,9 +1,9 @@
 import { Types } from "mongoose";
 
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { IAdvertViewsSet } from "../interfaces/advert-statistics.interface";
-import { Advert } from "../models/advert.model";
-import { AdvertView } from "../models/advert-view.model";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { IAdvertViewsSet } from "../interfaces/advert-statistics.interface.js";
+import { Advert } from "../models/advert.model.js";
+import { AdvertView } from "../models/advert-view.model.js";
 
 class AdvertStatisticsRepository {
     public async incrementAdvertViews(advertId: string): Promise<void> {

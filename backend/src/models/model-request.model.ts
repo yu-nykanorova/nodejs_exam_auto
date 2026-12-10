@@ -1,9 +1,9 @@
 import { model, Schema } from "mongoose";
 
-import { ModelRequestStatusEnum } from "../enums/model-request-status.enum";
-import { IModelRequest } from "../interfaces/model.interface";
-import { Brand } from "./brand.model";
-import { User } from "./user.model";
+import { ModelRequestStatusEnum } from "../enums/model-request-status.enum.js";
+import { IModelRequest } from "../interfaces/model.interface.js";
+import { Brand } from "./brand.model.js";
+import { User } from "./user.model.js";
 
 const modelRequestSchema = new Schema(
     {

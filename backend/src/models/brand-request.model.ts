@@ -1,8 +1,8 @@
 import { model, Schema } from "mongoose";
 
-import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum";
-import { IBrandRequest } from "../interfaces/brand.interface";
-import { User } from "./user.model";
+import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum.js";
+import { IBrandRequest } from "../interfaces/brand.interface.js";
+import { User } from "./user.model.js";
 
 const brandRequestSchema = new Schema(
     {

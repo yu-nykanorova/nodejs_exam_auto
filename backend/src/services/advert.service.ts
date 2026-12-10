@@ -1,29 +1,29 @@
 import { UploadedFile } from "express-fileupload";
 
-import { AccountTypeEnum } from "../enums/account-type.enum";
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { FileItemsTypeEnum } from "../enums/file-items-type.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { ApiError } from "../errors/api.errors";
+import { AccountTypeEnum } from "../enums/account-type.enum.js";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { FileItemsTypeEnum } from "../enums/file-items-type.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { ApiError } from "../errors/api.errors.js";
 import {
     IAdvert,
     IAdvertCreateDTO,
     IAdvertQuery,
     IAdvertResult,
     IAdvertUpdateDTO,
-} from "../interfaces/advert.interface";
-import { IAggregatedResponse } from "../interfaces/aggregated-response.interface";
-import { IPaginatedResponse } from "../interfaces/paginated-response.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
-import { advertRepository } from "../repositories/advert.repository";
-import { advertStatisticsRepository } from "../repositories/advert-statistics.repository";
-import { modelRepository } from "../repositories/model.repository";
-import { userRepository } from "../repositories/user.repository";
-import { advertStatisticsService } from "./advert-statistics.service";
-import { imagesStorageService } from "./images-storage.service";
-import { currencyService } from "./currency.service";
-import { moderationService } from "./moderation.service";
+} from "../interfaces/advert.interface.js";
+import { IAggregatedResponse } from "../interfaces/aggregated-response.interface.js";
+import { IPaginatedResponse } from "../interfaces/paginated-response.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
+import { advertRepository } from "../repositories/advert.repository.js";
+import { advertStatisticsRepository } from "../repositories/advert-statistics.repository.js";
+import { modelRepository } from "../repositories/model.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { advertStatisticsService } from "./advert-statistics.service.js";
+import { currencyService } from "./currency.service.js";
+import { imagesStorageService } from "./images-storage.service.js";
+import { moderationService } from "./moderation.service.js";
 
 class AdvertService {
     public async getAllAdverts(

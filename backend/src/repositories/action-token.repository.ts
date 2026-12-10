@@ -1,5 +1,5 @@
-import { IActionToken } from "../interfaces/action-token.interface";
-import { ActionToken } from "../models/action-token.model";
+import { IActionToken } from "../interfaces/action-token.interface.js";
+import { ActionToken } from "../models/action-token.model.js";
 
 class ActionTokenRepository {
     public create(dto: Partial<IActionToken>): Promise<IActionToken> {

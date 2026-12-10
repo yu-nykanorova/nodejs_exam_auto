@@ -1,5 +1,5 @@
-import { IOldHash } from "../interfaces/old-hash.interface";
-import { OldHash } from "../models/old-hash.model";
+import { IOldHash } from "../interfaces/old-hash.interface.js";
+import { OldHash } from "../models/old-hash.model.js";
 
 class OldHashesRepository {
     public async create(

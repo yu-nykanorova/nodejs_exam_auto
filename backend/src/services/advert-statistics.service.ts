@@ -1,15 +1,15 @@
-import { AccountTypeEnum } from "../enums/account-type.enum";
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { ApiError } from "../errors/api.errors";
+import { AccountTypeEnum } from "../enums/account-type.enum.js";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { ApiError } from "../errors/api.errors.js";
 import {
     IAdvertStatistics,
     IAdvertViewsSet,
-} from "../interfaces/advert-statistics.interface";
-import { advertRepository } from "../repositories/advert.repository";
-import { advertStatisticsRepository } from "../repositories/advert-statistics.repository";
-import { userRepository } from "../repositories/user.repository";
+} from "../interfaces/advert-statistics.interface.js";
+import { advertRepository } from "../repositories/advert.repository.js";
+import { advertStatisticsRepository } from "../repositories/advert-statistics.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
 
 class AdvertStatisticsService {
     public async getStatistics(

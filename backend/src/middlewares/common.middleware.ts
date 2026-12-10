@@ -3,11 +3,11 @@ import { UploadedFile } from "express-fileupload";
 import { ObjectSchema } from "joi";
 import { isObjectIdOrHexString } from "mongoose";
 
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { TokenTypeEnum } from "../enums/token-type.enum";
-import { ApiError } from "../errors/api.errors";
-import { IFile } from "../interfaces/file.interface";
-import { tokenService } from "../services/token.service";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { TokenTypeEnum } from "../enums/token-type.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { IFile } from "../interfaces/file.interface.js";
+import { tokenService } from "../services/token.service.js";
 
 class CommonMiddleware {
     public isIdValid(key: string) {

@@ -1,6 +1,6 @@
 import { model, Schema } from "mongoose";
 
-import { IBrand } from "../interfaces/brand.interface";
+import { IBrand } from "../interfaces/brand.interface.js";
 
 const brandSchema = new Schema(
     {

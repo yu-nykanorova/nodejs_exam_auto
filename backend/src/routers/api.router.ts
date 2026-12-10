@@ -1,10 +1,10 @@
 import { Router } from "express";
 
-import { advertRouter } from "./advert.router";
-import { authRouter } from "./auth.router";
-import { brandRouter } from "./brand.router";
-import { modelRouter } from "./model.router";
-import { userRouter } from "./user.router";
+import { advertRouter } from "./advert.router.js";
+import { authRouter } from "./auth.router.js";
+import { brandRouter } from "./brand.router.js";
+import { modelRouter } from "./model.router.js";
+import { userRouter } from "./user.router.js";
 
 const router = Router();
 

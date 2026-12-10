@@ -1,18 +1,18 @@
-import { config } from "../configs/config";
-import { emailConstants } from "../constants/email.constants";
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { ApiError } from "../errors/api.errors";
+import { config } from "../configs/config.js";
+import { emailConstants } from "../constants/email.constants.js";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { ApiError } from "../errors/api.errors.js";
 import {
     IAdvert,
     IAdvertResult,
     IAdvertUpdateDTO,
-} from "../interfaces/advert.interface";
-import { advertRepository } from "../repositories/advert.repository";
-import { userRepository } from "../repositories/user.repository";
-import { includesProfanity } from "../utils/profanity-filter";
-import { emailService } from "./email.service";
+} from "../interfaces/advert.interface.js";
+import { advertRepository } from "../repositories/advert.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { includesProfanity } from "../utils/profanity-filter.js";
+import { emailService } from "./email.service.js";
 
 class ModerationService {
     public async processModeration(

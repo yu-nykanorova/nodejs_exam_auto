@@ -1,14 +1,14 @@
-import { config } from "../configs/config";
-import { emailConstants } from "../constants/email.constants";
-import { AccountTypeEnum } from "../enums/account-type.enum";
-import { ActionTokenTypeEnum } from "../enums/action-token-type.enum";
-import { EmailEnum } from "../enums/email.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { UserStatusEnum } from "../enums/user-status.enum";
-import { ApiError } from "../errors/api.errors";
-import { IAuth } from "../interfaces/auth.interface";
-import { ITokenPair, ITokenPayload } from "../interfaces/token.interface";
+import { config } from "../configs/config.js";
+import { emailConstants } from "../constants/email.constants.js";
+import { AccountTypeEnum } from "../enums/account-type.enum.js";
+import { ActionTokenTypeEnum } from "../enums/action-token-type.enum.js";
+import { EmailEnum } from "../enums/email.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { UserStatusEnum } from "../enums/user-status.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { IAuth } from "../interfaces/auth.interface.js";
+import { ITokenPair, ITokenPayload } from "../interfaces/token.interface.js";
 import {
     IChangePassword,
     IResetPassword,
@@ -17,15 +17,15 @@ import {
     IUser,
     IUserCreateBuyerDTO,
     IUserCreateSellerDTO,
-} from "../interfaces/user.interface";
-import { actionTokenRepository } from "../repositories/action-token.repository";
-import { oldHashesRepository } from "../repositories/old-hashes.repository";
-import { tokenRepository } from "../repositories/token.repository";
-import { userRepository } from "../repositories/user.repository";
-import { emailService } from "./email.service";
-import { passwordService } from "./password.service";
-import { tokenService } from "./token.service";
-import { userService } from "./user.service";
+} from "../interfaces/user.interface.js";
+import { actionTokenRepository } from "../repositories/action-token.repository.js";
+import { oldHashesRepository } from "../repositories/old-hashes.repository.js";
+import { tokenRepository } from "../repositories/token.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { emailService } from "./email.service.js";
+import { passwordService } from "./password.service.js";
+import { tokenService } from "./token.service.js";
+import { userService } from "./user.service.js";
 
 class AuthService {
     public async signUp(

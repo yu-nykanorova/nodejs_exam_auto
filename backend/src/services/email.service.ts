@@ -4,8 +4,8 @@ import path from "node:path";
 import handlebars from "handlebars";
 import nodemailer, { Transporter } from "nodemailer";
 
-import { config } from "../configs/config";
-import { IEmailData } from "../constants/email.constants";
+import { config } from "../configs/config.js";
+import { IEmailData } from "../constants/email.constants.js";
 
 class EmailService {
     private transporter: Transporter;

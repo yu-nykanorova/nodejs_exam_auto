@@ -1,4 +1,4 @@
-import { FileTypeEnum } from "../enums/file-type.enum";
+import { FileTypeEnum } from "../enums/file-type.enum.js";
 
 export const fileConstants = {
     [FileTypeEnum.AVATAR]: {

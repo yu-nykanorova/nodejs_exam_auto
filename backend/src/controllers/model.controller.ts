@@ -1,13 +1,13 @@
 import { NextFunction, Request, Response } from "express";
 
-import { ModelRequestStatusEnum } from "../enums/model-request-status.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
+import { ModelRequestStatusEnum } from "../enums/model-request-status.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
 import {
     IModelCreateDTO,
     IModelCreateRequestDTO,
-} from "../interfaces/model.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
-import { modelService } from "../services/model.service";
+} from "../interfaces/model.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
+import { modelService } from "../services/model.service.js";
 
 class ModelController {
     public async getAllModels(req: Request, res: Response, next: NextFunction) {

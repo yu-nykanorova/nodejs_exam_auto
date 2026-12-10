@@ -1,7 +1,7 @@
 import { model, Schema } from "mongoose";
 
-import { IModel } from "../interfaces/model.interface";
-import { Brand } from "./brand.model";
+import { IModel } from "../interfaces/model.interface.js";
+import { Brand } from "./brand.model.js";
 
 const modelSchema = new Schema(
     {

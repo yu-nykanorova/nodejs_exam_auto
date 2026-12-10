@@ -1,5 +1,5 @@
-import { config } from "../configs/config";
-import { IUser, IUserPublic } from "../interfaces/user.interface";
+import { config } from "../configs/config.js";
+import { IUser, IUserPublic } from "../interfaces/user.interface.js";
 
 class UserPresenter {
     public toPublicResDto(user: IUser): IUserPublic {

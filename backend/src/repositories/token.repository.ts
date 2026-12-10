@@ -1,5 +1,5 @@
-import { IToken } from "../interfaces/token.interface";
-import { Token } from "../models/token.model";
+import { IToken } from "../interfaces/token.interface.js";
+import { Token } from "../models/token.model.js";
 
 class TokenRepository {
     public create(dto: Partial<IToken>): Promise<IToken> {

@@ -1,6 +1,6 @@
 import joi from "joi";
 
-import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum";
+import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum.js";
 
 export class BrandValidator {
     private static name = joi.string().min(2).max(20).trim();

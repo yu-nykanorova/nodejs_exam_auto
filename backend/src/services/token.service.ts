@@ -1,12 +1,12 @@
 import jwt from "jsonwebtoken";
 
-import { config } from "../configs/config";
-import { ActionTokenTypeEnum } from "../enums/action-token-type.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { TokenTypeEnum } from "../enums/token-type.enum";
-import { ApiError } from "../errors/api.errors";
-import { ITokenPair, ITokenPayload } from "../interfaces/token.interface";
-import { tokenRepository } from "../repositories/token.repository";
+import { config } from "../configs/config.js";
+import { ActionTokenTypeEnum } from "../enums/action-token-type.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { TokenTypeEnum } from "../enums/token-type.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { ITokenPair, ITokenPayload } from "../interfaces/token.interface.js";
+import { tokenRepository } from "../repositories/token.repository.js";
 
 class TokenService {
     public generateTokens(payload: ITokenPayload): ITokenPair {

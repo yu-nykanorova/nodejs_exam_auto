@@ -1,13 +1,13 @@
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { UserStatusEnum } from "../enums/user-status.enum";
-import { IAggregatedResponse } from "../interfaces/aggregated-response.interface";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { UserStatusEnum } from "../enums/user-status.enum.js";
+import { IAggregatedResponse } from "../interfaces/aggregated-response.interface.js";
 import {
     IUser,
     IUserCreate,
     IUserQuery,
     IUserUpdateDatabase,
-} from "../interfaces/user.interface";
-import { User } from "../models/user.model";
+} from "../interfaces/user.interface.js";
+import { User } from "../models/user.model.js";
 
 class UserRepository {
     public async getAllUsers(

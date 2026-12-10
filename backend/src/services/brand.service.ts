@@ -1,16 +1,16 @@
-import { emailConstants } from "../constants/email.constants";
-import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { ApiError } from "../errors/api.errors";
+import { emailConstants } from "../constants/email.constants.js";
+import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { ApiError } from "../errors/api.errors.js";
 import {
     IBrand,
     IBrandCreateRequestDTO,
     IBrandRequest,
-} from "../interfaces/brand.interface";
-import { brandRepository } from "../repositories/brand.repository";
-import { userRepository } from "../repositories/user.repository";
-import { emailService } from "./email.service";
+} from "../interfaces/brand.interface.js";
+import { brandRepository } from "../repositories/brand.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { emailService } from "./email.service.js";
 
 class BrandService {
     public async getAllBrands(): Promise<IBrand[]> {

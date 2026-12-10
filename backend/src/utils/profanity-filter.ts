@@ -1,6 +1,6 @@
 import { Filter } from "bad-words";
 
-import { badWordsPatterns } from "../constants/bad-words-list.constants";
+import { badWordsPatterns } from "../constants/bad-words-list.constants.js";
 
 const filter = new Filter();
 

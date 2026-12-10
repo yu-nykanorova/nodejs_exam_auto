@@ -3,10 +3,10 @@ import express, { NextFunction, Request, Response } from "express";
 import fileUpload from "express-fileupload";
 import mongoose from "mongoose";
 
-import { config } from "./configs/config";
-import { cronRunner } from "./crons";
-import { ApiError } from "./errors/api.errors";
-import { apiRouter } from "./routers/api.router";
+import { config } from "./configs/config.js";
+import { cronRunner } from "./crons/index.js";
+import { ApiError } from "./errors/api.errors.js";
+import { apiRouter } from "./routers/api.router.js";
 
 const app = express();
 app.use(express.json());

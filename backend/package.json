@@ -8,7 +8,7 @@
     "watch:server": "tsx src/main.ts --watch",
     "seed:admin": "tsx src/database/admin.seed.ts",
     "build": "tsc",
-    "start:prod": "tsx src/main.ts"
+    "start:prod": "node dist/main.js"
   },
   "dependencies": {
     "bad-words": "^4.1.3",

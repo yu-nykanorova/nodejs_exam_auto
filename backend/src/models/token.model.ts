@@ -1,7 +1,7 @@
 import { model, Schema } from "mongoose";
 
-import { IToken } from "../interfaces/token.interface";
-import { User } from "./user.model";
+import { IToken } from "../interfaces/token.interface.js";
+import { User } from "./user.model.js";
 
 const tokenSchema = new Schema(
     {

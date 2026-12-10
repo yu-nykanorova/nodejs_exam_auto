@@ -1,6 +1,6 @@
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { CurrencyEnum } from "../enums/currency.enum";
-import { IExchangeRateData } from "./currency.interface";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { CurrencyEnum } from "../enums/currency.enum.js";
+import { IExchangeRateData } from "./currency.interface.js";
 
 interface IOwnerContacts {
     email: string;

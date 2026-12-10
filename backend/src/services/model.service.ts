@@ -1,8 +1,8 @@
-import { emailConstants } from "../constants/email.constants";
-import { ModelRequestStatusEnum } from "../enums/model-request-status.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { ApiError } from "../errors/api.errors";
+import { emailConstants } from "../constants/email.constants.js";
+import { ModelRequestStatusEnum } from "../enums/model-request-status.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { ApiError } from "../errors/api.errors.js";
 import {
     IModel,
     IModelCreateDTO,
@@ -10,11 +10,11 @@ import {
     IModelRequest,
     IModelRequestWithOwnerData,
     IModelWithBrandName,
-} from "../interfaces/model.interface";
-import { brandRepository } from "../repositories/brand.repository";
-import { modelRepository } from "../repositories/model.repository";
-import { userRepository } from "../repositories/user.repository";
-import { emailService } from "./email.service";
+} from "../interfaces/model.interface.js";
+import { brandRepository } from "../repositories/brand.repository.js";
+import { modelRepository } from "../repositories/model.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { emailService } from "./email.service.js";
 
 class ModelService {
     public async getAllModels(

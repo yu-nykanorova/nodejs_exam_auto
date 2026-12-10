@@ -4,8 +4,8 @@ import path from "node:path";
 import { UploadApiResponse, v2 as cloudinary } from "cloudinary";
 import { UploadedFile } from "express-fileupload";
 
-import { config } from "../configs/config";
-import { FileItemsTypeEnum } from "../enums/file-items-type.enum";
+import { config } from "../configs/config.js";
+import { FileItemsTypeEnum } from "../enums/file-items-type.enum.js";
 
 class CloudinaryImagesStorageService {
     constructor() {

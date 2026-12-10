@@ -1,32 +1,32 @@
 import { UploadedFile } from "express-fileupload";
 
-import { config } from "../configs/config";
-import { emailConstants } from "../constants/email.constants";
-import { AccountTypeEnum } from "../enums/account-type.enum";
-import { ActionTokenTypeEnum } from "../enums/action-token-type.enum";
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { EmailEnum } from "../enums/email.enum";
-import { FileItemsTypeEnum } from "../enums/file-items-type.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { UserStatusEnum } from "../enums/user-status.enum";
-import { ApiError } from "../errors/api.errors";
-import { IPaginatedResponse } from "../interfaces/paginated-response.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
+import { config } from "../configs/config.js";
+import { emailConstants } from "../constants/email.constants.js";
+import { AccountTypeEnum } from "../enums/account-type.enum.js";
+import { ActionTokenTypeEnum } from "../enums/action-token-type.enum.js";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { EmailEnum } from "../enums/email.enum.js";
+import { FileItemsTypeEnum } from "../enums/file-items-type.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { UserStatusEnum } from "../enums/user-status.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { IPaginatedResponse } from "../interfaces/paginated-response.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
 import {
     IUser,
     IUserCreateManagerDTO,
     IUserQuery,
     IUserUpdateDTO,
-} from "../interfaces/user.interface";
-import { actionTokenRepository } from "../repositories/action-token.repository";
-import { advertRepository } from "../repositories/advert.repository";
-import { oldHashesRepository } from "../repositories/old-hashes.repository";
-import { tokenRepository } from "../repositories/token.repository";
-import { userRepository } from "../repositories/user.repository";
-import { emailService } from "./email.service";
-import { imagesStorageService } from "./images-storage.service";
-import { tokenService } from "./token.service";
+} from "../interfaces/user.interface.js";
+import { actionTokenRepository } from "../repositories/action-token.repository.js";
+import { advertRepository } from "../repositories/advert.repository.js";
+import { oldHashesRepository } from "../repositories/old-hashes.repository.js";
+import { tokenRepository } from "../repositories/token.repository.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { emailService } from "./email.service.js";
+import { imagesStorageService } from "./images-storage.service.js";
+import { tokenService } from "./token.service.js";
 
 class UserService {
     public async getAllUsers(

@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
-import { config } from "../configs/config";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { UserStatusEnum } from "../enums/user-status.enum";
-import { userRepository } from "../repositories/user.repository";
-import { passwordService } from "../services/password.service";
+import { config } from "../configs/config.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { UserStatusEnum } from "../enums/user-status.enum.js";
+import { userRepository } from "../repositories/user.repository.js";
+import { passwordService } from "../services/password.service.js";
 
 const seedAdmin = async (): Promise<void> => {
     try {

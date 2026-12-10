@@ -1,4 +1,4 @@
-import { ModelRequestStatusEnum } from "../enums/model-request-status.enum";
+import { ModelRequestStatusEnum } from "../enums/model-request-status.enum.js";
 
 export interface IModel {
     _id: string;

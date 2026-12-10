@@ -1,11 +1,11 @@
 import { model, Schema } from "mongoose";
 
-import { AdvertStatusEnum } from "../enums/advert-status.enum";
-import { CurrencyEnum } from "../enums/currency.enum";
-import { IAdvert } from "../interfaces/advert.interface";
-import { Brand } from "./brand.model";
-import { Model } from "./model.model";
-import { User } from "./user.model";
+import { AdvertStatusEnum } from "../enums/advert-status.enum.js";
+import { CurrencyEnum } from "../enums/currency.enum.js";
+import { IAdvert } from "../interfaces/advert.interface.js";
+import { Brand } from "./brand.model.js";
+import { Model } from "./model.model.js";
+import { User } from "./user.model.js";
 
 const advertSchema = new Schema(
     {

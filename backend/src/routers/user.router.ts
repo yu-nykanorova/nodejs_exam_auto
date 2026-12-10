@@ -1,14 +1,14 @@
 import { Router } from "express";
 
-import { fileConstants } from "../constants/file.constants";
-import { userController } from "../controllers/user.controller";
-import { FileTypeEnum } from "../enums/file-type.enum";
-import { PermissionsEnum } from "../enums/permissions.enum";
-import { authMiddleware } from "../middlewares/auth.middleware";
-import { commonMiddleware } from "../middlewares/common.middleware";
-import { permissionsMiddleware } from "../middlewares/permissions.middleware";
-import { AdvertValidator } from "../validators/advert.validator";
-import { UserValidator } from "../validators/user.validator";
+import { fileConstants } from "../constants/file.constants.js";
+import { userController } from "../controllers/user.controller.js";
+import { FileTypeEnum } from "../enums/file-type.enum.js";
+import { PermissionsEnum } from "../enums/permissions.enum.js";
+import { authMiddleware } from "../middlewares/auth.middleware.js";
+import { commonMiddleware } from "../middlewares/common.middleware.js";
+import { permissionsMiddleware } from "../middlewares/permissions.middleware.js";
+import { AdvertValidator } from "../validators/advert.validator.js";
+import { UserValidator } from "../validators/user.validator.js";
 
 const router = Router();
 

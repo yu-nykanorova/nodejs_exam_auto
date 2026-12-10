@@ -1,7 +1,7 @@
 import { CronJob } from "cron";
 
-import { timeHelper } from "../helpers/time.helper";
-import { userService } from "../services/user.service";
+import { timeHelper } from "../helpers/time.helper.js";
+import { userService } from "../services/user.service.js";
 
 const handler = async () => {
     try {

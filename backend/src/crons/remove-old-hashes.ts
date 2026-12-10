@@ -1,7 +1,7 @@
 import { CronJob } from "cron";
 
-import { timeHelper } from "../helpers/time.helper";
-import { oldHashesRepository } from "../repositories/old-hashes.repository";
+import { timeHelper } from "../helpers/time.helper.js";
+import { oldHashesRepository } from "../repositories/old-hashes.repository.js";
 
 const handler = async () => {
     try {

@@ -1,11 +1,11 @@
-import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum";
+import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum.js";
 import {
     IBrand,
     IBrandCreateRequestDTO,
     IBrandRequest,
-} from "../interfaces/brand.interface";
-import { Brand } from "../models/brand.model";
-import { BrandRequest } from "../models/brand-request.model";
+} from "../interfaces/brand.interface.js";
+import { Brand } from "../models/brand.model.js";
+import { BrandRequest } from "../models/brand-request.model.js";
 
 class BrandRepository {
     public async getAllBrands(): Promise<IBrand[]> {

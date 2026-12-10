@@ -1,22 +1,22 @@
 import { NextFunction, Request, Response } from "express";
 import { UploadedFile } from "express-fileupload";
 
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { ApiError } from "../errors/api.errors";
-import { toListResponse } from "../helpers/to-list-response";
-import { IAdvertQuery } from "../interfaces/advert.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { toListResponse } from "../helpers/to-list-response.js";
+import { IAdvertQuery } from "../interfaces/advert.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
 import {
     IUserChangeStatusDTO,
     IUserCreateManagerDTO,
     IUserQuery,
     IUserUpdateAccountTypeDTO,
     IUserUpdateDTO,
-} from "../interfaces/user.interface";
-import { advertPresenter } from "../presenters/advert.presenter";
-import { userPresenter } from "../presenters/user.presenter";
-import { advertService } from "../services/advert.service";
-import { userService } from "../services/user.service";
+} from "../interfaces/user.interface.js";
+import { advertPresenter } from "../presenters/advert.presenter.js";
+import { userPresenter } from "../presenters/user.presenter.js";
+import { advertService } from "../services/advert.service.js";
+import { userService } from "../services/user.service.js";
 
 class UserController {
     public async getAllUsers(req: Request, res: Response, next: NextFunction) {

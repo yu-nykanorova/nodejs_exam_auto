@@ -1,9 +1,9 @@
 import { model, Schema } from "mongoose";
 
-import { AccountTypeEnum } from "../enums/account-type.enum";
-import { UserRoleEnum } from "../enums/user-role.enum";
-import { UserStatusEnum } from "../enums/user-status.enum";
-import { IUser } from "../interfaces/user.interface";
+import { AccountTypeEnum } from "../enums/account-type.enum.js";
+import { UserRoleEnum } from "../enums/user-role.enum.js";
+import { UserStatusEnum } from "../enums/user-status.enum.js";
+import { IUser } from "../interfaces/user.interface.js";
 
 const userSchema = new Schema(
     {

@@ -1,19 +1,19 @@
 import { NextFunction, Request, Response } from "express";
 import { UploadedFile } from "express-fileupload";
 
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { ApiError } from "../errors/api.errors";
-import { toListResponse } from "../helpers/to-list-response";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { ApiError } from "../errors/api.errors.js";
+import { toListResponse } from "../helpers/to-list-response.js";
 import {
     IAdvertChangeStatusDTO,
     IAdvertCreateDTO,
     IAdvertQuery,
     IAdvertUpdateDTO,
-} from "../interfaces/advert.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
-import { advertPresenter } from "../presenters/advert.presenter";
-import { advertService } from "../services/advert.service";
-import { advertStatisticsService } from "../services/advert-statistics.service";
+} from "../interfaces/advert.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
+import { advertPresenter } from "../presenters/advert.presenter.js";
+import { advertService } from "../services/advert.service.js";
+import { advertStatisticsService } from "../services/advert-statistics.service.js";
 
 class AdvertController {
     public async getAllAdverts(

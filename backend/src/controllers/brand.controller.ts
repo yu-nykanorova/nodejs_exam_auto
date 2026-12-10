@@ -1,10 +1,10 @@
 import { NextFunction, Request, Response } from "express";
 
-import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum";
-import { StatusCodesEnum } from "../enums/status-codes.enum";
-import { IBrandCreateDTO } from "../interfaces/brand.interface";
-import { ITokenPayload } from "../interfaces/token.interface";
-import { brandService } from "../services/brand.service";
+import { BrandRequestStatusEnum } from "../enums/brand-request-status.enum.js";
+import { StatusCodesEnum } from "../enums/status-codes.enum.js";
+import { IBrandCreateDTO } from "../interfaces/brand.interface.js";
+import { ITokenPayload } from "../interfaces/token.interface.js";
+import { brandService } from "../services/brand.service.js";
 
 class BrandController {
     public async getAllBrands(req: Request, res: Response, next: NextFunction) {

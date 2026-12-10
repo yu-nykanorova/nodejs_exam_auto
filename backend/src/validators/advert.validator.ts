@@ -1,8 +1,8 @@
 import joi from "joi";
 
-import { AdvertQueryOrderEnum } from "../enums/advert-query-order.enum";
-import { CurrencyEnum } from "../enums/currency.enum";
-import { queryValidator } from "./query.validator";
+import { AdvertQueryOrderEnum } from "../enums/advert-query-order.enum.js";
+import { CurrencyEnum } from "../enums/currency.enum.js";
+import { queryValidator } from "./query.validator.js";
 
 export class AdvertValidator {
     private static title = joi.string().min(10).max(100).trim();

@@ -1,7 +1,7 @@
 import { model, Schema } from "mongoose";
 
-import { IOldHash } from "../interfaces/old-hash.interface";
-import { User } from "./user.model";
+import { IOldHash } from "../interfaces/old-hash.interface.js";
+import { User } from "./user.model.js";
 
 const oldHashSchema = new Schema(
     {
