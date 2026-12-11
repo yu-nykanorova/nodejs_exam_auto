@@ -17,6 +17,8 @@ export const AuthInfo = () => {
         navigate("/");
     };
 
+    console.log("AUTH INFO USER:", user);
+
     if (!user) {
         return (
             <div className="flex items-center gap-3">
@@ -51,7 +53,7 @@ export const AuthInfo = () => {
                     />
                 ) : (
                     <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-200 text-sm font-medium">
-                        {user.name[0]}
+                        {user.name?.[0] ?? "?"}
                     </div>
                 )}
 

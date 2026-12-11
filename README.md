@@ -2,7 +2,7 @@
 
 A full-stack car marketplace application, allowing users to browse, search, filter, and manage car advertisements.
 
-The application provides user authentication, role-based access control, car advertisements management, brands and models management, advertisement moderation, currency conversion, premium seller accounts, statistics, and email notifications.
+The application provides user authentication, role-based access control, car advertisements management, brands and models management, advertisement moderation, currency conversion, premium seller accounts, and email notifications.
 
 The project is built with React, TypeScript, Node.js, and Express.js. It uses MongoDB Atlas as a cloud database. The frontend and backend are developed as separate applications and can be run locally using Docker Compose or independently.
 
@@ -10,6 +10,7 @@ The project is built with React, TypeScript, Node.js, and Express.js. It uses Mo
 ***Please Note***: The backend is hosted on Render's free service and the first request may take longer than usual. Please allow some time for the backend to start before retrying.
 - **Frontend:** https://auto-deal-gray.vercel.app/
 - **Backend API:** https://auto-deal-backend-ygj5.onrender.com
+  (The backend is a REST API and does not provide a web interface at its root URL)
 
 ## Features
 
@@ -29,7 +30,7 @@ ADMIN – create managers, manage users, advertisements, and moderation requests
 
 ### 3. User profile
 - View and update profile information.
-- Upload and delete profile avatar.
+- Upload and delete profile avatar (using Cloudinary).
 - Manage personal account information.
 - View own advertisements (for sellers).
 - Upgrade account type (for sellers).
@@ -42,16 +43,16 @@ ADMIN – create managers, manage users, advertisements, and moderation requests
 - Specify car details, location, description, and price.
 - Support for USD, EUR, and UAH currencies.
 - Automatic currency conversion using PrivatBank exchange rates.
-- Upload and delete advertisement photos using Cloudinary.
+- Upload and delete advertisement photos (using Cloudinary).
 - Filter advertisements by brand, model, year, price, currency, and location.
 - Sorting advertisements by title, year, price and creation date.
-- Advertisement status management (ADMIN/MANAGER).
+- Advertisement status management (ADMIN / MANAGER).
 
 ### 5. Brands and models
 - Retrieve available car brands and models.
 - Filter models by selected brand.
 - Submit requests to add missing brands or models.
-- Review and manage brand and model requests (ADMIN/MANAGER).
+- Review and manage brand and model requests (ADMIN / MANAGER).
 - Create new brands and models.
 
 ### 6. Advertisement Moderation
@@ -64,8 +65,8 @@ ADMIN – create managers, manage users, advertisements, and moderation requests
 - BASIC and PREMIUM seller account types.
 - Access to advertisement statistics for PREMIUM sellers.
 
-### 8. Email Notifications and Scheduled Tasks (cron library)
-- Email notifications using Nodemailer.
+### 8. Email Notifications and Scheduled Tasks (Cron library)
+- Email notifications (using Nodemailer).
 - Password recovery emails.
 - Moderation-related notifications.
 - Scheduled tasks for updating advertisement prices using current exchange rates.
@@ -75,13 +76,12 @@ ADMIN – create managers, manage users, advertisements, and moderation requests
 ### Frontend
 
 - React
-- TypeScript
 - Vite
-- Redux Toolkit
-- React Redux
+- TypeScript
+- React Redux, Redux Toolkit
 - React Router
-- Axios
 - React Hook Form
+- Axios
 - Joi
 - Tailwind CSS
 
@@ -101,8 +101,7 @@ ADMIN – create managers, manage users, advertisements, and moderation requests
 
 ### Deployment and Tools
 
-- Docker
-- Docker Compose
+- Docker, Docker Compose
 - Nginx
 - Render
 - Vercel
@@ -111,8 +110,8 @@ ADMIN – create managers, manage users, advertisements, and moderation requests
 ## Getting started
 
 There are two ways to run the project locally:  
-Using Docker Compose.   
-Running the frontend and backend independently.
+- Using Docker Compose.   
+- Running the frontend and backend independently.
 
 The project uses MongoDB Atlas as a cloud database, so a local MongoDB installation is not required.
 
@@ -125,10 +124,11 @@ Or download the ZIP archive from the [repository](https://github.com/yu-nykanoro
 
 ### 2) Configure Environment Variables
 Create the required environment files using the provided .env.example files.    
-- backend/.env – backend environment variables.   
+- backend/.env (or backend/.env.docker for Docker Compose) – backend environment variables.   
 - frontend/.env – frontend environment variables.
 
-For Docker Compose, use the environment configuration specified in the Docker Compose setup.    
+(backend/.env.docker differs in the FRONT_URL variable value)   
+
 Copy the variables from the corresponding example files and provide the required values.    
 **Data for the environment variables can be downloaded [HERE](https://drive.google.com/file/d/19hLoZEA1L54QeFhMKnQ_dCndZh8oj6Or/view?usp=sharing)**
 
@@ -211,11 +211,10 @@ Import both files into Postman and select the imported environment before sendin
 Recommended testing flow:
 1. **Authentication** – registration, login, refresh token, logout, password recovery.
 2. **Users** – retrieve and update profiles, manage users and account statuses.
-3. **Brands and Models** – retrieve available brands and models, submit and process requests.
+3. **Brands and Models** – retrieve available brands and models, submit and process requests, create new brand/model.
 4. **Advertisements** – create, retrieve, filter, update, and delete advertisements.
 5. **Moderation** – test automatic profanity detection and advertisement blocking.
-6. **Statistics** – retrieve advertisement statistics for PREMIUM sellers.
-7. **Administration** – manage users, advertisements, and brand/model requests.
+6. **Statistics** – retrieve advertisement statistics.
 
 ## Deployment
 
